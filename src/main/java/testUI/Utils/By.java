@@ -44,9 +44,9 @@ public class By {
     }
 
     /**
-     * @deprecated misspelled, use {@link #byAccessibilityId(String)}
+     * @deprecated misspelled, use {@link #byAccessibilityId(String)}. Kept so 3.x code still works.
      */
-    @Deprecated
+    @Deprecated(since = "4.0.0")
     public static String byAccesibilityId(String value) {
         return byAccessibilityId(value);
     }
