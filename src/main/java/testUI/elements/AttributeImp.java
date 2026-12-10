@@ -14,8 +14,8 @@ public class AttributeImp extends TestUI implements testUI.elements.Attribute {
     private int time;
     private String Attribute;
     private boolean is;
-    private String accesibilityId;
-    private String accesibilityIdiOS;
+    private String accessibilityId;
+    private String accessibilityIdiOS;
     private int index;
     private boolean collection;
 
@@ -24,8 +24,8 @@ public class AttributeImp extends TestUI implements testUI.elements.Attribute {
                            By iOSElement,
                            int index,
                            boolean collection,
-                           String accesibilityId,
-                           String accesibilityIdiOS,
+                           String accessibilityId,
+                           String accessibilityIdiOS,
                            String Attribute,
                            int time,
                            boolean is) {
@@ -35,8 +35,8 @@ public class AttributeImp extends TestUI implements testUI.elements.Attribute {
         this.time = time;
         this.Attribute = Attribute;
         this.is = is;
-        this.accesibilityId = accesibilityId;
-        this.accesibilityIdiOS = accesibilityIdiOS;
+        this.accessibilityId = accessibilityId;
+        this.accessibilityIdiOS = accessibilityIdiOS;
         this.index = index;
         this.collection = collection;
     }
@@ -54,8 +54,8 @@ public class AttributeImp extends TestUI implements testUI.elements.Attribute {
                 iOSElement,
                 index,
                 collection,
-                accesibilityId,
-                accesibilityIdiOS,
+                accessibilityId,
+                accessibilityIdiOS,
                 Attribute,
                 time,
                 false
@@ -67,7 +67,7 @@ public class AttributeImp extends TestUI implements testUI.elements.Attribute {
             if (collection) {
                 waitUntilHasAttribute(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         Attribute,
@@ -77,7 +77,7 @@ public class AttributeImp extends TestUI implements testUI.elements.Attribute {
             } else {
                 waitUntilHasAttribute(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         Attribute,
                         value,
@@ -99,8 +99,8 @@ public class AttributeImp extends TestUI implements testUI.elements.Attribute {
                 iOSElement,
                 index,
                 collection,
-                accesibilityId,
-                accesibilityIdiOS
+                accessibilityId,
+                accessibilityIdiOS
         );
     }
 }

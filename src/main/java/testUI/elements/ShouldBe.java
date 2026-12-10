@@ -16,8 +16,8 @@ public class ShouldBe extends TestUI implements Asserts {
     private By iOSElement;
     private int time;
     private boolean is;
-    private String accesibilityId;
-    private String accesibilityIdiOS;
+    private String accessibilityId;
+    private String accessibilityIdiOS;
     private int index;
     private boolean collection;
 
@@ -26,16 +26,16 @@ public class ShouldBe extends TestUI implements Asserts {
                        By iOSElement,
                        int index,
                        boolean collection,
-                       String accesibilityId,
-                       String accesibilityIdiOS,
+                       String accessibilityId,
+                       String accessibilityIdiOS,
                        int time, boolean is) {
         this.AppiumElement = AppiumElement;
         this.SelenideElement = SelenideElement;
         this.iOSElement = iOSElement;
         this.time = time;
         this.is = is;
-        this.accesibilityId = accesibilityId;
-        this.accesibilityIdiOS = accesibilityIdiOS;
+        this.accessibilityId = accessibilityId;
+        this.accessibilityIdiOS = accessibilityIdiOS;
         this.index = index;
         this.collection = collection;
     }
@@ -53,8 +53,8 @@ public class ShouldBe extends TestUI implements Asserts {
                 iOSElement,
                 index,
                 collection,
-                accesibilityId,
-                accesibilityIdiOS);
+                accessibilityId,
+                accessibilityIdiOS);
     }
 
     public Asserts not() {
@@ -64,8 +64,8 @@ public class ShouldBe extends TestUI implements Asserts {
                 iOSElement,
                 index,
                 collection,
-                accesibilityId,
-                accesibilityIdiOS,
+                accessibilityId,
+                accessibilityIdiOS,
                 Configuration.timeout,
                 false);
     }
@@ -75,14 +75,14 @@ public class ShouldBe extends TestUI implements Asserts {
             if (collection) {
                 waitUntilVisible(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         is);
             } else {
                 waitUntilVisible(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         is);
             }
@@ -102,14 +102,14 @@ public class ShouldBe extends TestUI implements Asserts {
             if (collection) {
                 waitUntilEnable(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         is);
             } else {
                 waitUntilEnable(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         is);
             }
@@ -124,14 +124,14 @@ public class ShouldBe extends TestUI implements Asserts {
             if (collection) {
                 waitUntilExist(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         is);
             } else {
                 waitUntilExist(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         is);
             }
@@ -146,7 +146,7 @@ public class ShouldBe extends TestUI implements Asserts {
             if (collection) {
                 waitUntilContainsText(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         text,
@@ -154,7 +154,7 @@ public class ShouldBe extends TestUI implements Asserts {
             } else {
                 waitUntilContainsText(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         text,
                         is);
@@ -170,7 +170,7 @@ public class ShouldBe extends TestUI implements Asserts {
             if (collection) {
                 waitUntilExactText(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         text,
@@ -178,7 +178,7 @@ public class ShouldBe extends TestUI implements Asserts {
             } else {
                 waitUntilExactText(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         text,
                         is);
@@ -194,7 +194,7 @@ public class ShouldBe extends TestUI implements Asserts {
             if (collection) {
                 waitUntilContainsTextNoCaseSensitive(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         text,
@@ -202,7 +202,7 @@ public class ShouldBe extends TestUI implements Asserts {
             } else {
                 waitUntilContainsTextNoCaseSensitive(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         text,
                         is);
@@ -218,7 +218,7 @@ public class ShouldBe extends TestUI implements Asserts {
             if (collection) {
                 waitUntilHasValue(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         text,
@@ -226,7 +226,7 @@ public class ShouldBe extends TestUI implements Asserts {
             } else {
                 waitUntilHasValue(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         text,
                         is);
@@ -244,8 +244,8 @@ public class ShouldBe extends TestUI implements Asserts {
                 iOSElement,
                 index,
                 collection,
-                accesibilityId,
-                accesibilityIdiOS,
+                accessibilityId,
+                accessibilityIdiOS,
                 Attribute,
                 time,
                 is);
@@ -256,7 +256,7 @@ public class ShouldBe extends TestUI implements Asserts {
             if (collection) {
                 waitUntilHasAttribute(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         Attribute,
@@ -264,7 +264,7 @@ public class ShouldBe extends TestUI implements Asserts {
             } else {
                 waitUntilHasAttribute(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         Attribute,
                         is);
@@ -285,14 +285,14 @@ public class ShouldBe extends TestUI implements Asserts {
             if (collection) {
                 waitUntilEmptyText(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         is);
             } else {
                 waitUntilEmptyText(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         is);
             }
@@ -307,7 +307,7 @@ public class ShouldBe extends TestUI implements Asserts {
             if (collection) {
                 waitUntilEmptyAttribute(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         Attribute,
@@ -315,7 +315,7 @@ public class ShouldBe extends TestUI implements Asserts {
             } else {
                 waitUntilEmptyAttribute(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         Attribute,
                         is);

@@ -6,6 +6,8 @@ import testUI.Configuration;
 import testUI.TestUIConfiguration;
 import testUI.TestUIServer;
 
+import static testUI.Utils.Logger.putLogDebug;
+import static testUI.Utils.Logger.maskSecrets;
 import static testUI.AndroidUtils.AndroidCapabilities.setAndroidBrowserCapabilities;
 import static testUI.AndroidUtils.AndroidCapabilities.setAppAndroidCapabilities;
 import static testUI.AndroidUtils.AndroidTestUIDriver.*;
@@ -148,7 +150,7 @@ public class AndroidOpen extends TestUIServer {
 
     private void setEmulatorIfNeeded(TestUIConfiguration configuration) {
         if (!configuration.getEmulatorName().isEmpty()) {
-            System.out.println(getDriver().getCapabilities().asMap());
+            putLogDebug("Session capabilities: %s", maskSecrets(getDriver().getCapabilities()));
             setDevice(
                     getDriver().getCapabilities().asMap()
                             .getOrDefault("appium:deviceUDID", "emulator").toString(),

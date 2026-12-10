@@ -16,11 +16,11 @@ public interface UIElement {
 
     UIElement setElement(UIElement element);
 
-    UIElement setElement(String accesibilityId);
+    UIElement setElement(String accessibilityId);
 
     UICollection setCollection(By element);
 
-    UICollection setCollection(String accesibilityId);
+    UICollection setCollection(String accessibilityId);
 
     UIElement setSelenideElement(By selenideElement);
 

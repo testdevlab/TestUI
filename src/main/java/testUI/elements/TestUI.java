@@ -46,15 +46,15 @@ public class TestUI {
     }
 
 
-    public static UIElement E(String accesibilityId) {
-        if (accesibilityId.contains(": ")) {
+    public static UIElement E(String accessibilityId) {
+        if (accessibilityId.contains(": ")) {
             return new Element(
                     null,
                     null,
                     null,
                     0,false,
-                     accesibilityId,
-                    accesibilityId
+                     accessibilityId,
+                    accessibilityId
             );
         }
         return new Element(
@@ -63,8 +63,8 @@ public class TestUI {
                 null,
                 0,
                 false,
-                "accessibilityId: " + accesibilityId,
-                "accessibilityId: " + accesibilityId);
+                "accessibilityId: " + accessibilityId,
+                "accessibilityId: " + accessibilityId);
     }
 
     public static UIElement Ex(String xpath) {
@@ -84,33 +84,33 @@ public class TestUI {
         return AndroidElement;
     }
 
-    protected String  getStringElement(String accesibilityIdiOS, String accesibilityId,
+    protected String  getStringElement(String accessibilityIdiOS, String accessibilityId,
                                        By iOSElement, By AndroidElement, By SelenideElement) {
         if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
-            if (getLocator(accesibilityIdiOS,accesibilityId).isEmpty())
+            if (getLocator(accessibilityIdiOS,accessibilityId).isEmpty())
                 return getAppiumElement(iOSElement, AndroidElement).toString();
-            return getLocator(accesibilityIdiOS,accesibilityId);
+            return getLocator(accessibilityIdiOS,accessibilityId);
         } else {
             return SelenideElement.toString();
         }
     }
 
-    protected String getLocator(String accesibilityIdiOS, String accesibilityId) {
+    protected String getLocator(String accessibilityIdiOS, String accessibilityId) {
         if (Configuration.automationType.equals(Configuration.IOS_PLATFORM)) {
-            if (accesibilityIdiOS != null && !accesibilityIdiOS.isEmpty())
-                return accesibilityIdiOS.split(": ", 2)[1];
+            if (accessibilityIdiOS != null && !accessibilityIdiOS.isEmpty())
+                return accessibilityIdiOS.split(": ", 2)[1];
             return "";
         } else {
-            if (accesibilityId != null && !accesibilityId.isEmpty())
-                return accesibilityId.split(": ", 2)[1];
+            if (accessibilityId != null && !accessibilityId.isEmpty())
+                return accessibilityId.split(": ", 2)[1];
             return "";
         }
     }
 
-    protected String getAccesibilityId(String accesibilityIdiOS, String accesibilityId) {
+    protected String getAccesibilityId(String accessibilityIdiOS, String accessibilityId) {
         if (Configuration.automationType.equals(Configuration.IOS_PLATFORM))
-            return accesibilityIdiOS;
-        return accesibilityId;
+            return accessibilityIdiOS;
+        return accessibilityId;
     }
 
     protected List<WebElement> getMobileElementList(String locator) {
@@ -178,24 +178,24 @@ public class TestUI {
     }
 
     protected WebElement getElement(
-            String accesibilityIdiOS,
-            String accesibilityId,
+            String accessibilityIdiOS,
+            String accessibilityId,
             By iOSElement,
             By element,
             int index,
             boolean collection) {
         try {
             if (collection) {
-                if (!getLocator(accesibilityIdiOS,accesibilityId).isEmpty()) {
+                if (!getLocator(accessibilityIdiOS,accessibilityId).isEmpty()) {
                     return getMobileElementList(
-                            getAccesibilityId(accesibilityIdiOS,accesibilityId)).get(index);
+                            getAccesibilityId(accessibilityIdiOS,accessibilityId)).get(index);
                 }
                 return getDriver().findElements(
                         getAppiumElement(iOSElement, element)).get(index);
             }
-            if (!getLocator(accesibilityIdiOS,accesibilityId).isEmpty()) {
+            if (!getLocator(accessibilityIdiOS,accessibilityId).isEmpty()) {
                 return getMobileElement(
-                        getAccesibilityId(accesibilityIdiOS,accesibilityId));
+                        getAccesibilityId(accessibilityIdiOS,accessibilityId));
             }
             return getDriver().findElement(getAppiumElement(iOSElement, element));
         } catch (Throwable e) {
@@ -205,23 +205,23 @@ public class TestUI {
     }
 
     protected WebElement getElementWithoutException(
-            String accesibilityIdiOS,
-            String accesibilityId,
+            String accessibilityIdiOS,
+            String accessibilityId,
             By iOSElement,
             By element,
             int index,
             boolean collection) {
         if (collection) {
-            if (!getLocator(accesibilityIdiOS,accesibilityId).isEmpty()) {
+            if (!getLocator(accessibilityIdiOS,accessibilityId).isEmpty()) {
                 return getMobileElementList(
-                        getAccesibilityId(accesibilityIdiOS,accesibilityId)).get(index);
+                        getAccesibilityId(accessibilityIdiOS,accessibilityId)).get(index);
             }
             return getDriver().findElements(
                     getAppiumElement(iOSElement, element)).get(index);
         }
-        if (!getLocator(accesibilityIdiOS,accesibilityId).isEmpty()) {
+        if (!getLocator(accessibilityIdiOS,accessibilityId).isEmpty()) {
             return getMobileElement(
-                    getAccesibilityId(accesibilityIdiOS,accesibilityId));
+                    getAccesibilityId(accessibilityIdiOS,accessibilityId));
         }
         return getDriver().findElement(getAppiumElement(iOSElement, element));
     }

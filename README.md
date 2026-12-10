@@ -11,7 +11,7 @@ scenarios or why the functions you wrote do not work as they should.
 At first, you will probably be happy to have a faster way of creating the Appium server and driver,
 but the framework does much more than that! It provides a fluent API which makes your code readable,
 simple and efficient. This framework was inspired by a similar one for desktop browser automation (
-Selenide), so for those who have worked with it will find the methods quite similar. Now let's check
+Selenide), so those who have worked with it will find the methods quite similar. Now let's check
 how it looks...
 
 ## Table of contents:
@@ -20,6 +20,8 @@ how it looks...
     * [Maven](#maven)
     * [Gradle (Kotlin)](#gradle-kotlin)
     * [Gradle (Groovy)](#gradle-groovy)
+* [What's new in 4.0.0](#whats-new-in-400)
+* [Migrating from 3.x to 4.0](#migrating-from-3x-to-40)
 * [Start using TestUI](#start-using-testui)
     * [Android](#android)
     * [iOS](#ios)
@@ -62,7 +64,7 @@ Then add TestUI dependency
   <dependency>
     <groupId>com.github.testdevlab</groupId>
     <artifactId>TestUI</artifactId>
-    <version>3.0.1</version>
+    <version>v4.0.0</version>
   </dependency>
 </dependencies>
 ```
@@ -73,17 +75,17 @@ Add the following lines to `build.gradle.kts`
 
 ```kts
 repositories {
-    maven { url = "https://jitpack.io" }
+    maven { url = uri("https://jitpack.io") }
 }
 
 dependencies {
-    implementation("com.github.testdevlab:TestUI:3.0.1")
+    implementation("com.github.testdevlab:TestUI:v4.0.0")
 }
 ```
 
-Add the following lines to `build.gradle`
-
 ### Gradle (Groovy)
+
+Add the following lines to `build.gradle`
 
 ```groovy
 repositories {
@@ -91,9 +93,74 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.testdevlab:TestUI:3.0.1'
+    implementation 'com.github.testdevlab:TestUI:v4.0.0'
 }
 ```
+
+## What's new in 4.0.0
+
+**Upgraded**
+
+| Library | 3.0.1 | 4.0.0 |
+|---|---|---|
+| Selenium | 4.28.0 | 4.54.0 |
+| Appium java-client | 9.3.0 | 11.1.0 |
+| Selenide, selenide-proxy | 7.7.0 | 7.19.3 |
+| WebDriverManager | 5.9.2 | 6.4.1 |
+| Allure (allure-java-commons) | 2.9.0 | 2.35.6 |
+| Guava | 32.0.1-jre | 33.8.0-jre |
+| Commons Lang | 3.8.1 | 3.22.0 |
+| HttpClient | 4.5.13 | 4.5.14 |
+| org.json | 20231013 | 20260814 |
+
+**Removed**
+* Cucumber 4 and `allure-cucumber4-jvm`
+* `slf4j-jdk14` (now only used by TestUI's own tests)
+
+**Fixed**
+* Secret capabilities (tokens, access keys, passwords, API keys) are masked in logs and driver errors, also inside vendor options
+* iOS simulators: the real device name and iOS version are used, instead of a made-up `platformVersion` of `13.2`
+* With no `UDID` set, a simulator matching `iOSDeviceName` and `iOSVersion` is used, instead of any device overwriting both
+* Local iOS runs no longer need `adb`, and no longer crash without `ideviceinfo`
+* `stop()` no longer throws when no session started, or when called twice
+* iOS real-device signing (`xcodeOrgId`, `xcodeSigningId`) no longer blocks the session start
+* An Appium URL without a scheme fails with an error instead of looping forever (iOS Safari)
+* `setAndroidElement(String)` uses the value passed to it
+* `setSelenideCollection()` no longer replaces the iOS locator
+* `waitFor().untilNotEnabled()` waits once, on the right element
+* `Configuration.putDataCucumber` works with any Cucumber version
+* Added `By.byAccessibilityId`; `By.byAccesibilityId` is deprecated
+* Spelling fixes in messages
+
+**Build**
+* Compiled for Java 17 (was Java 8); builds on JDK 17 to 25
+
+## Migrating from 3.x to 4.0
+
+| What changed | What to do |
+|---|---|
+| Version format | Use `v4.0.0` |
+| Java 17 required | Set `maven.compiler.release` to 17 or higher |
+| Appium java-client 11 needs Appium server 3 | Upgrade your Appium server (local or cloud) to 3.x |
+| Cucumber 4 and `allure-cucumber4-jvm` are no longer included | Declare them yourself (`cucumber-java`, `cucumber-junit`, `cucumber-core` 4.0.0, `allure-cucumber4-jvm` 2.9.0), or move to Cucumber 7 (see below) |
+| JUnit 4, Hamcrest, AssertJ, jsr305, checker-qual, OkHttp 3, Testcontainers, commons-exec and `selenium-devtools` v85, v130–v132 are no longer included | Declare the ones you use |
+| Appium java-client 11 needs Selenium 4.50+ | Remove Selenium or Selenide version pins, or raise them to 4.54.0 / 7.19.3 |
+| Allure 3 is not supported | Keep Allure on 2.x (2.35.x) |
+| No SLF4J backend included (3.0.1's was ignored by SLF4J 2 as well) | Add one (e.g. `slf4j-simple`) to see Selenide, Appium and WebDriverManager logs |
+| `putDataCucumber(Scenario)` is now `putDataCucumber(Object)` | Recompile |
+| `By.byAccesibilityId` is deprecated | Use `By.byAccessibilityId` |
+| `setAndroidElement(String)` treats a value containing `": "` as a full locator, like `E(String)` and `setiOSElement(String)` already did | Add the `accessibilityId: ` prefix yourself for ids that contain `": "` |
+| A failed browser session start throws `TestUIException` "Could not start the browser session", with the original error as its cause | Check the cause instead of the message |
+| iOS `platformVersion` no longer defaults to `13.2` | Set `Configuration.iOSVersion` if your setup needs it |
+| `AppiumDriver` no longer extends `RemoteWebDriver` | Cast the driver to the Selenium interfaces you need (e.g. `JavascriptExecutor`), not `RemoteWebDriver` |
+| Appium java-client 9 → 11 | If you call Appium directly, see Appium's [9 to 10](https://github.com/appium/java-client/blob/master/docs/v9-to-v10-migration-guide.md) and [10 to 11](https://github.com/appium/java-client/blob/master/docs/v10-to-v11-migration-guide.md) guides |
+
+**Moving to Cucumber 7:** use `cucumber-java` and `cucumber-junit-platform-engine` 7.x, `junit-platform-suite` and `allure-cucumber7-jvm` 2.35.x, then
+* `cucumber.api.*` → `io.cucumber.java.*`, and `DataTable` → `io.cucumber.datatable.DataTable`
+* `@RunWith(Cucumber.class)` + `@CucumberOptions` → `@Suite` + `@IncludeEngines("cucumber")`, with the options in `junit-platform.properties`
+* `scenario.write()` → `scenario.log()`, `scenario.embed()` → `scenario.attach()`
+* `AllureCucumber4Jvm` → `AllureCucumber7Jvm`
+* `-Dcucumber.options="--tags @tag"` → `-Dcucumber.filter.tags="@tag"`
 
 ## Start using TestUI
 
@@ -127,11 +194,11 @@ That’s all! After your tests end, the driver will quit and the server will sto
 line of code. But there is a question that will rise in the minds of the most exigent testers: can
 it handle forks or executing different tests at the same time? Yes, it will automatically open as
 many Appium servers as forks you have chosen, and it will use a different device per server. In case
-you have devices connected to your machine, it will take those first, but if there are no enough
+you have devices connected to your machine, it will take those first, but if there are not enough
 connected devices to choose, then it will search for emulators and will start them and finally
 create linked drivers.
 
-After this useful features you could just choose to work with Appium as it is documented in its
+After these useful features you could just choose to work with Appium as it is documented in its
 official site;
 just call the getDriver() method and you will be able to manage all the features included by Appium
 java. But of
@@ -172,7 +239,7 @@ public class Test {
 Moreover, the framework will always wait for 5 seconds before considering that one element is not
 clickable, enabled or visible (This timeout can be changed by
 setting `Configuration.timeout = timeInSeconds` that you wish as default). In case it has gone
-through those 5 seconds and still not fitting the imposed conditions it will rise an error that
+through those 5 seconds and still not fitting the imposed conditions it will raise an error that
 informs you about which element made your test fail. Nonetheless sometimes the app under test is not
 as fast as we would want it to be, and in these cases 5 seconds is asking too much... then you can
 choose to wait more without changing the global configuration, just like this:
@@ -192,7 +259,7 @@ satisfy
 testers with browser versions of their apps or mobile apps that also work in computer browsers, for
 example
 responsive websites. In this case you can open a chrome browser in your device substituting the
-openApp method
+open() method
 aforementioned by:
 
 ```java
@@ -206,13 +273,13 @@ public class Test {
 
 The rest will work the same as with the app method. But wait... because there is one last thing to
 mention:
-it integrates with Selenide! This means that you can choose to use a laptop browser by changing one
-single boolean variable (`Configuration.useDevice`) to false, and you will be able to use the same
+it integrates with Selenide! This means that you can choose to use a laptop browser by setting
+`Configuration.automationType` to `DESKTOP_PLATFORM`, and you will be able to use the same
 Appium elements and collections in your laptop browser tests, or just write new ones with the same
 syntax as the ones we have used for Appium. This is quite useful since some elements are common in
 both screen sizes, and therefore you can increase the reusable code.
 
-### IOS
+### iOS
 
 The procedure for opening an iOS app is quite similar to the Android counterpart, the only
 difference
@@ -225,15 +292,15 @@ public class Test {
     public void test() {
         Configuration.automationType = Configuration.IOS_PLATFORM;
         Configuration.iOSVersion = "12.2";
-        Configuration.AppPath = "/path/to/testapp.app";
-        Configuration.deviceName = "iPhone 6";
+        Configuration.iOSAppPath = "/path/to/testapp.app";
+        Configuration.iOSDeviceName = "iPhone 6";
 
         open();
     }
 }
 ```
 
-In case you want to test the Safari browser within the device, you can avoid writing the AppPath and
+In case you want to test the Safari browser within the device, you can avoid writing the iOSAppPath and
 instead
 of open app method use the following method for browser:
 
@@ -242,7 +309,7 @@ public class Test {
     public void test() {
         Configuration.automationType = Configuration.IOS_PLATFORM;
         Configuration.iOSVersion = "12.2";
-        Configuration.deviceName = "iPhone 6";
+        Configuration.iOSDeviceName = "iPhone 6";
 
         open("http://example.com");
     }
@@ -320,7 +387,7 @@ element.scrollDown()
 </pre>
 
 <pre>
-element.swipe(element)
+element.swipe(xCoordinate, yCoordinate)
 </pre>
 
 <pre>
@@ -338,7 +405,7 @@ element.(shouldBe()/shouldHave())
                                 (.not())
                                     .visible()
                                     .enabled()
-                                    .Exists()
+                                    .exists()
                                     .exactText("someText")/containText("")/containNoCaseSensitiveText("")
                                     .value("someValue")
                                     .attribute("attributeName").equalTo("value")
@@ -347,12 +414,12 @@ element.(shouldBe()/shouldHave())
 
 <pre>
 element.waitFor(timeInteger)
-                            .untilIs(Not)Visible()
-                            .untilIs(Not)Enabled()
-                            .until(Not)Exist()
-                            .untilHas(Not)Text("someText")
-                            .untilHas(Not)Value("someValue")
-                            .untilHas(Not)Attribute("someAttribute")
+                            .untilIsVisible() / .untilNotVisible()
+                            .untilIsEnabled() / .untilNotEnabled()
+                            .untilExists() / .untilNotExists()
+                            .untilHasText("someText") / .untilHasNotText("someText")
+                            .untilHasValue("someValue") / .untilHasNotValue("someValue")
+                            .untilHasAttribute("someAttribute") / .untilNotHasAttribute("someAttribute")
 </pre>
 
 ## Collections
@@ -360,21 +427,21 @@ element.waitFor(timeInteger)
 <!-- copy pasted from elements? -->
 Collection definition:
 <pre>
-UICollection collection = EE(byId(“your.Id”));
+UICollection collection = EE(byId("your.Id"));
 </pre>
 
 or:
 <pre>
-UICollection collection = EE(byId(“your.Id”), byId(“your.Id2”), ...);
+UICollection collection = EE(E(byId("your.Id")), E(byId("your.Id2")), ...);
 </pre>
 
 You can also use a definition per platform
 like this:
 
 <pre>
-UICollection collection = EE(byId(“your.Id”))  
-                                .selenideCollection(byXpath("//some""))  
-                                .iOSCollection(byCssSelector(".something""));  
+UICollection collection = EE(byId("your.Id"))
+                                .setSelenideCollection(byXpath("//some"))
+                                .setIOSCollection(byCssSelector(".something"));
 </pre>
 
 ### Collection Action Methods
@@ -396,7 +463,7 @@ collection.findByEnabled()
 </pre>
 
 <pre>
-collection.findByExist()
+collection.findByValue("someValue")
 </pre>
 
 <pre>
@@ -412,13 +479,13 @@ collection.findByText("some text")
 <!-- Why text in code format? -->
 <!-- Also difficult to understand this sentence -->
 <pre>
-Once you specify which element form the collection you have the same methods than in the
+Once you specify which element from the collection you want, you have the same methods as in the
 element section above
 </pre>
 
 ## Browser Testing
 
-With testUI you can test browsers in mobile devices and computers just by changing the boolean value
+With testUI you can test browsers in mobile devices and computers just by changing the value
 of a single variable:
 
 ```java
@@ -450,17 +517,17 @@ In case you want to use a remote browser such as selenium grid, you just have to
 this grid as follows:
 
 <pre>
-Configuration.remote = "http://grid:4444/hub/wd"
+Configuration.remote = "http://grid:4444/wd/hub"
 </pre>
 
 testUI uses Selenide for computer browser automation, so you can check their methods in the official
 page
 [Here](https://selenide.org/). In case you don't need mobile automation, you should use Selenide
-framwork instead, since
+framework instead, since
 it is a less heavy framework and the methods are the native ones.
 
-For mobile browsers, android only has chrome for automation and iOS devices only has safari. So in
-these cases there is no point on specifying which browser to use, they will always take one of them.
+For mobile browsers, Android only has Chrome for automation and iOS devices only have Safari. So in
+these cases there is no point in specifying which browser to use, they will always take one of them.
 
 Then for Android you will call:
 
@@ -473,8 +540,8 @@ And for iOS:
 
 <pre>
 Configuration.automationType = Configuration.IOS_PLATFORM;
-Configuration.iOSversion = "12.2";
-Configuration.iOSDevice = "iPhone 6";
+Configuration.iOSVersion = "12.2";
+Configuration.iOSDeviceName = "iPhone 6";
 open("url");
 </pre>
 
@@ -492,11 +559,11 @@ This way you will still be able to use all the element and collection methods me
 You can also start your own Appium server and then use it like this:
 
 <pre>
-Configuration.appiumUrl = "AppiumURL"; // for example Configuration.appiumUrl = "https://localhost:4723/wd/hub"
+Configuration.appiumUrl = "AppiumURL"; // for example Configuration.appiumUrl = "http://127.0.0.1:4723"
 open()/open("url")
 </pre>
 
-There is a Configuration.remote parameter parameter that works to open browser in a remote grid (
+There is a Configuration.remote parameter that works to open browser in a remote grid (
 such as selenium
 grid or selenoid)
 
@@ -504,11 +571,11 @@ You can specify your own desired capabilities and start driver as:
 
 <pre>
 setDesiredCapabilities(desiredCapabilities);
-openApp();
+open();
 </pre>
 
 <!-- Why is this not in Android section? -->
-It is possible to add the android device connected of your choice by setting this variables:
+It is possible to add the android device connected of your choice by setting these variables:
 
 <pre>
 Configuration.androidDeviceName = "deviceName";
@@ -529,7 +596,7 @@ them.
 
 * *`Configuration.appPackage` is a string variable that defines the appPackage of the Android
   application
-  you want to test, and must be defined before calling `openApp()` method.
+  you want to test, and must be defined before calling the `open()` method.
 * *`Configuration.appActivity` same rules as the appPackage, in this case it's the main activity of
   the
   android application.
@@ -542,32 +609,29 @@ them.
   is considered to not be present in the current screen. By default is 5 seconds.
 * `Configuration.automationType (= DESKTOP_PLATFORM)` (String) There are three different types,
   ANDROID_PLATFORM, IOS_PLATFORM, DESKTOP_PLATFORM(default)
-* `Configuration.startMaximized (= false)` (boolean) when set to true the computer browser will
-  start maximized.
 * `Configuration.headless (= false)` (boolean) in computer browser testing you can set this variable
   to true so it will start a headless session.
 * `Configuration.remote` (String) it is possible to set this variable to a specific url where you
-  have running an Selenium grid which will control your bowsers.
+  have running a Selenium grid which will control your browsers.
 * `Configuration.appiumUrl` (String) it is possible to set this variable to a specific url where you
   have running an Appium server which will control your devices.
-  In case of computer browser testing, it will point to a selenium grid or where the browsers are
-  running remotely.
 * `Configuration.useEmulators (= true)` (boolean) when set to false, it uses only real devices.
 * `Configuration.driver (= 1)` (integer) with this variable you can switch between the different
   mobile drivers created under the same
   test scenario, being the first one the 1 and next ones 2, 3...
-* `Configuration.useAllure (= true)` (boolean) in case you dont want to use allure reporter it is
-  possible to disable it by setting this variable to false.
-* *`Configuration.iOSVersion` (String) iOS version of the device in use. must be set before calling
-  openiOSApp/Browser().
+* `Configuration.useAllure (= false)` (boolean) set it to true to add TestUI steps, parameters and
+  failure screenshots to the Allure report.
+* `Configuration.iOSVersion` (String) iOS version of the device in use. Read from the device when
+  empty.
 * *`Configuration.iOSAppPath` (String) path to the iOS compiled app for testing.
-* *`Configuration.iOSDeviceName` (String) iOS device name in use.
+* `Configuration.iOSDeviceName` (String) iOS device name in use. Read from the device when empty, if TestUI
+  starts Appium.
 * `Configuration.androidDeviceName` (String) it is possible to specify android device before opening
   app or browser with this variable.
 * `Configuration.emulatorName` (String) it is possible to specify android emulator before opening
   app or browser with this variable.
 * `Configuration.androidAppPath` (String) android relative app path to the apk (if it's in root of
-  project directory => "app.apk"). It will reinstall the app in case of being specified..
+  project directory => "app.apk"). It will reinstall the app in case of being specified.
 * `Configuration.androidVersion` (String) you can set manually the android version of your device.
   However this is not necessary since the version is
   taken automatically by adb commands testUI executes previous to generate the driver
@@ -577,7 +641,7 @@ them.
   execution, and in the end of the case (or any given part of the test) it is possible to
   call `raiseSoftAsserts();` to raise all errors that have occurred through the test.
 
-`* this parameters are mandatory before calling open() or open("url")`
+`* these parameters are mandatory before calling open() or open("url")`
 
 ## Quick Start
 
@@ -585,16 +649,16 @@ Basic requirements and steps to start using TestUI
 
 ### Setup
 
-The framework is based on Java, therefore you will need to **install Java 8 or above**.
+The framework is based on Java, therefore you will need to **install Java 17 or above**.
 
 Then the setup depends on what platform or platforms you want to test on.
 
 * Android - Appium setup for Android (Node.js, Android SDK, JDK, Appium)
-* iOS - Appium setup for iOS (Node.js, Xcode, Carthage, Appium)
+* iOS - Appium setup for iOS (Node.js, Xcode, Appium)
 * Desktop browser - Selenide does everything for you :) No additional steps
 
 For Appium setup check out their [page](http://appium.io/) and you can see if the setup was
-successful by using appium-doctor.
+successful by using `appium driver doctor uiautomator2` or `appium driver doctor xcuitest`.
 
 ### Try out with existing tests
 
@@ -602,7 +666,7 @@ successful by using appium-doctor.
 * Go to repo in terminal: `cd path/to/repo/`
 * Execute the test:
 *
-    * Android: connect device or start emulator and run `mvn clean -Dtest=TestAndroid test`
+    * Android: connect device or start emulator and run `mvn clean -Dtest=TestAndroidLocal test`
 *
     * iOS: connect device or start simulator and run `mvn clean -Dtest=TestIOS test`
 *
@@ -621,7 +685,7 @@ Android app as a JUnit test case:
         open();
         Ex("//android.widget.Button[@text=\"Catering\"]").given().waitFor(10).untilIsVisible().then().click();
         EE(byId("lv.lattelecombpo.yellowpages:id/label")).get(1).then().waitFor(5).untilIsVisible().and().click();
-        System.out.println(EE(byId("lv.lattelecombpo.yellowpages:id/label")).then().findByVisible().and().getText());
+        System.out.println(EE(byId("lv.lattelecombpo.yellowpages:id/label")).findByVisible().and().getText());
     }
 </pre>
 
@@ -641,7 +705,7 @@ Desktop browser as JUnit test case:
 
 <pre>
     @Test
-    public void testAndroidBrowser() {
+    public void testDesktopBrowser() {
         Configuration.automationType = Configuration.DESKTOP_PLATFORM;
         open("https://www.google.com");
         E(byXpath("//input[@name='q']")).given().waitFor(5).untilIsVisible().then().sendKeys("TestUI");
@@ -669,7 +733,7 @@ IOS browser as JUnit test case:
     public void testIOSBrowser() {
         Configuration.automationType = Configuration.IOS_PLATFORM;
         open("https://www.facebook.com");
-        E(byXpath("//input[@name='email']")).getSafariFacebookEmailDiv().click();
+        E(byXpath("//input[@name='email']")).click();
     }
 </pre>
 
@@ -689,20 +753,20 @@ The format for these Issues should be as follows:
 
 ##### Platform
 
-*App Android/Browser chrome Android/App iOS/ Browser Safario iOS/ Computer Browser...*
+*App Android/Browser chrome Android/App iOS/ Browser Safari iOS/ Computer Browser...*
 (Mentioning which app you are testing could help)
 
 ##### Steps
 
 *Given I set the configuration variables: this, this and this*  
-*And I start an testUI driver with open() method*  
+*And I start a TestUI driver with open() method*  
 *Then I use this method*
 
 ##### Results
 
-*The method doesnt do what is expected*
+*The method doesn't do what is expected*
 
-##### Conlose log
+##### Console log
 
 *Full stacktrace*
 

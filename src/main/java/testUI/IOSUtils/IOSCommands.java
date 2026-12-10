@@ -47,7 +47,7 @@ public class IOSCommands {
             if (line.contains("== Devices ==")) {
                 Devices = true;
             } else if (line.contains("== Device Pairs ==")) {
-                if (!iOS.isEmpty() && !devices.isEmpty())
+                if (!versions.isEmpty() && !devices.isEmpty())
                     iOS.put(versions.get(versions.size() - 1), devices);
                 Devices = false;
             }
@@ -112,8 +112,8 @@ public class IOSCommands {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        if (output.get(0).toLowerCase().contains("no device found"))
-            return "13.0";
+        if (output.isEmpty() || output.get(0).toLowerCase().contains("no device found"))
+            return "";
         return output.get(0);
     }
 
@@ -142,9 +142,43 @@ public class IOSCommands {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        return output.get(0);
+        return output.isEmpty() ? "" : output.get(0);
     }
 
+    /**
+     * @return the name and iOS version of the iPhone simulator with this udid, or an empty map if none is found
+     */
+    public Map<String, String> getSimulator(String udid) {
+        Map<String, String> simulator = new HashMap<>();
+        getSimulatorNames().forEach((version, devices) -> devices.forEach((name, simulatorUdid) -> {
+            if (simulatorUdid.equals(udid)) {
+                simulator.put("name", name);
+                simulator.put("version", version);
+            }
+        }));
+        return simulator;
+    }
+
+
+    /**
+     * @return the udid, name and version of the first iPhone simulator matching the given name
+     * and version (an empty value matches any), or an empty map if none matches or both are empty
+     */
+    public Map<String, String> findSimulator(String name, String version) {
+        Map<String, String> found = new HashMap<>();
+        if (name.isEmpty() && version.isEmpty()) {
+            return found;
+        }
+        getSimulatorNames().forEach((simulatorVersion, devices) -> devices.forEach((simulatorName, udid) -> {
+            if (found.isEmpty() && (name.isEmpty() || name.equals(simulatorName))
+                    && (version.isEmpty() || version.equals(simulatorVersion))) {
+                found.put("udid", udid);
+                found.put("name", simulatorName);
+                found.put("version", simulatorVersion);
+            }
+        }));
+        return found;
+    }
 
     public Map<String, String> getSampleDevice(int number) {
         if (getDeviceUDIDs().isEmpty() || getDeviceUDIDs().size() <= number) {

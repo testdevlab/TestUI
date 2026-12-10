@@ -31,8 +31,8 @@ public class Element extends TestUI implements UIElement {
     protected By element;
     private By SelenideElement;
     private By iOSElement;
-    private String accesibilityId;
-    private String accesibilityIdiOS;
+    private String accessibilityId;
+    private String accessibilityIdiOS;
     private int index;
     private boolean collection;
     private long lastCommandTime;
@@ -46,15 +46,15 @@ public class Element extends TestUI implements UIElement {
                    By iOSElement,
                    int index,
                    boolean collection,
-                   String accesibilityId,
-                   String accesibilityIdiOS) {
+                   String accessibilityId,
+                   String accessibilityIdiOS) {
         this.element = element;
         this.SelenideElement = SelenideElement;
         this.iOSElement = iOSElement;
         this.index = index;
         this.collection = collection;
-        this.accesibilityId = accesibilityId;
-        this.accesibilityIdiOS = accesibilityIdiOS;
+        this.accessibilityId = accessibilityId;
+        this.accessibilityIdiOS = accessibilityIdiOS;
     }
 
     public Element(By element,
@@ -62,16 +62,16 @@ public class Element extends TestUI implements UIElement {
                    By iOSElement,
                    int index,
                    boolean collection,
-                   String accesibilityId,
-                   String accesibilityIdiOS,
+                   String accessibilityId,
+                   String accessibilityIdiOS,
                    long lastCommandTime) {
         this.element = element;
         this.SelenideElement = SelenideElement;
         this.iOSElement = iOSElement;
         this.index = index;
         this.collection = collection;
-        this.accesibilityId = accesibilityId;
-        this.accesibilityIdiOS = accesibilityIdiOS;
+        this.accessibilityId = accessibilityId;
+        this.accessibilityIdiOS = accessibilityIdiOS;
         this.lastCommandTime = lastCommandTime;
     }
 
@@ -81,15 +81,15 @@ public class Element extends TestUI implements UIElement {
         this.iOSElement = element;
         this.index = 0;
         this.collection = false;
-        this.accesibilityId = "";
-        this.accesibilityIdiOS = "";
+        this.accessibilityId = "";
+        this.accessibilityIdiOS = "";
     }
 
-    public Element(String accesibilityId) {
+    public Element(String accessibilityId) {
         this.index = 0;
         this.collection = false;
-        this.accesibilityId = accesibilityId;
-        this.accesibilityIdiOS = accesibilityId;
+        this.accessibilityId = accessibilityId;
+        this.accessibilityIdiOS = accessibilityId;
     }
 
     private Element getElementObject() {
@@ -99,8 +99,8 @@ public class Element extends TestUI implements UIElement {
                 iOSElement,
                 index,
                 collection,
-                accesibilityId,
-                accesibilityIdiOS
+                accessibilityId,
+                accessibilityIdiOS
         );
     }
 
@@ -127,8 +127,8 @@ public class Element extends TestUI implements UIElement {
         return EE(element);
     }
 
-    public UICollection setCollection(String accesibilityId) {
-        return EE(accesibilityId);
+    public UICollection setCollection(String accessibilityId) {
+        return EE(accessibilityId);
     }
 
     public UIElement setSelenideElement(By selenideElement) {
@@ -138,8 +138,8 @@ public class Element extends TestUI implements UIElement {
                 iOSElement,
                 0,
                 false,
-                accesibilityId,
-                accesibilityIdiOS
+                accessibilityId,
+                accessibilityIdiOS
         );
     }
 
@@ -150,7 +150,7 @@ public class Element extends TestUI implements UIElement {
                 iOSElement,
                 0,
                 false,
-                accesibilityId,
+                accessibilityId,
                 ""
         );
     }
@@ -163,12 +163,12 @@ public class Element extends TestUI implements UIElement {
                 0,
                 false,
                 "",
-                accesibilityIdiOS
+                accessibilityIdiOS
         );
     }
 
     public UIElement setAndroidElement(String accessibilityId) {
-        if (accesibilityId.contains(": ")) {
+        if (accessibilityId.contains(": ")) {
             return new Element(
                     null,
                     SelenideElement,
@@ -176,7 +176,7 @@ public class Element extends TestUI implements UIElement {
                     0,
                     false,
                     accessibilityId,
-                    accesibilityIdiOS
+                    accessibilityIdiOS
             );
         }
         return new Element(
@@ -185,8 +185,8 @@ public class Element extends TestUI implements UIElement {
                 iOSElement,
                 0,
                 false,
-                "accessibilityId: " + accesibilityId,
-                accesibilityIdiOS
+                "accessibilityId: " + accessibilityId,
+                accessibilityIdiOS
         );
     }
 
@@ -198,7 +198,7 @@ public class Element extends TestUI implements UIElement {
                     null,
                     0,
                     false,
-                    accesibilityId,
+                    accessibilityId,
                     iOSElementAccId
             );
         }
@@ -208,31 +208,31 @@ public class Element extends TestUI implements UIElement {
                 null,
                 0,
                 false,
-                accesibilityId,
+                accessibilityId,
                 "accessibilityId: " + iOSElementAccId);
     }
 
     public UIElement click() {
         long t = System.currentTimeMillis();
-        String stringElement = getStringElement(accesibilityIdiOS, accesibilityId, iOSElement,
+        String stringElement = getStringElement(accessibilityIdiOS, accessibilityId, iOSElement,
                 element, SelenideElement);
         try {
             if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
                 if (!collection) {
                     waitUntilClickable(
                             getAppiumElement(iOSElement, element),
-                            getAccesibilityId(accesibilityIdiOS, accesibilityId)
+                            getAccesibilityId(accessibilityIdiOS, accessibilityId)
                     );
                 } else {
                     waitUntilClickable(
                             getAppiumElement(iOSElement, element),
-                            getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                            getAccesibilityId(accessibilityIdiOS, accessibilityId),
                             index
                     );
                 }
                 getElement(
-                        accesibilityIdiOS,
-                        accesibilityId,
+                        accessibilityIdiOS,
+                        accessibilityId,
                         iOSElement,
                         element,
                         index,
@@ -252,25 +252,25 @@ public class Element extends TestUI implements UIElement {
 
     public UIElement doubleClick() {
         long t = System.currentTimeMillis();
-        String stringElement = getStringElement(accesibilityIdiOS, accesibilityId, iOSElement,
+        String stringElement = getStringElement(accessibilityIdiOS, accessibilityId, iOSElement,
                 element, SelenideElement);
         try {
             if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
                 if (!collection) {
                     waitUntilClickable(
                             getAppiumElement(iOSElement, element),
-                            getAccesibilityId(accesibilityIdiOS, accesibilityId)
+                            getAccesibilityId(accessibilityIdiOS, accessibilityId)
                     );
                 } else {
                     waitUntilClickable(
                             getAppiumElement(iOSElement, element),
-                            getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                            getAccesibilityId(accessibilityIdiOS, accessibilityId),
                             index
                     );
                 }
-                getElement(accesibilityIdiOS, accesibilityId,
+                getElement(accessibilityIdiOS, accessibilityId,
                         iOSElement, element, index, collection).click();
-                getElement(accesibilityIdiOS, accesibilityId,
+                getElement(accessibilityIdiOS, accessibilityId,
                         iOSElement, element, index, collection).click();
             } else {
                 getSelenide(SelenideElement, index, collection).doubleClick();
@@ -290,20 +290,20 @@ public class Element extends TestUI implements UIElement {
             if (!collection) {
                 waitUntilVisible(
                         getAppiumElement(iOSElement, element),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         Configuration.timeout,
                         true
                 );
             } else {
                 waitUntilVisible(
                         getAppiumElement(iOSElement, element),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         Configuration.timeout,
                         true
                 );
             }
-            return getElement(accesibilityIdiOS, accesibilityId,
+            return getElement(accessibilityIdiOS, accessibilityId,
                     iOSElement, element, index, collection).getSize();
         } else {
             try {
@@ -321,20 +321,20 @@ public class Element extends TestUI implements UIElement {
             if (!collection) {
                 waitUntilVisible(
                         getAppiumElement(iOSElement, element),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         Configuration.timeout,
                         true
                 );
             } else {
                 waitUntilVisible(
                         getAppiumElement(iOSElement, element),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         Configuration.timeout,
                         true
                 );
             }
-            return getElement(accesibilityIdiOS, accesibilityId,
+            return getElement(accessibilityIdiOS, accessibilityId,
                     iOSElement, element, index, collection).getLocation();
         } else {
             try {
@@ -354,8 +354,8 @@ public class Element extends TestUI implements UIElement {
                 iOSElement,
                 index,
                 collection,
-                accesibilityId,
-                accesibilityIdiOS,
+                accessibilityId,
+                accessibilityIdiOS,
                 Seconds
         );
     }
@@ -364,8 +364,8 @@ public class Element extends TestUI implements UIElement {
         try {
             if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
                 return getElement(
-                        accesibilityIdiOS,
-                        accesibilityId,
+                        accessibilityIdiOS,
+                        accessibilityId,
                         iOSElement,
                         element,
                         index,
@@ -381,13 +381,13 @@ public class Element extends TestUI implements UIElement {
 
     public UIElement sendKeys(CharSequence charSequence) {
         long t = System.currentTimeMillis();
-        String stringElement = getStringElement(accesibilityIdiOS, accesibilityId, iOSElement,
+        String stringElement = getStringElement(accessibilityIdiOS, accessibilityId, iOSElement,
                 element, SelenideElement);
         try {
             if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
                 getElement(
-                        accesibilityIdiOS,
-                        accesibilityId,
+                        accessibilityIdiOS,
+                        accessibilityId,
                         iOSElement,
                         element,
                         index,
@@ -427,7 +427,7 @@ public class Element extends TestUI implements UIElement {
 
     public UIElement setValueJs(String value) {
         long t = System.currentTimeMillis();
-        String stringElement = getStringElement(accesibilityIdiOS, accesibilityId, iOSElement,
+        String stringElement = getStringElement(accessibilityIdiOS, accessibilityId, iOSElement,
                 element, SelenideElement);
         click();
         try {
@@ -435,8 +435,8 @@ public class Element extends TestUI implements UIElement {
                 ((JavascriptExecutor) getDriver()).executeScript(
                         "arguments[0].value='" + value + "';",
                         getElementWithoutException(
-                                accesibilityIdiOS,
-                                accesibilityId,
+                                accessibilityIdiOS,
+                                accessibilityId,
                                 iOSElement,
                                 element,
                                 index,
@@ -460,7 +460,7 @@ public class Element extends TestUI implements UIElement {
 
     public UIElement setValueJs(String value, boolean clickBeforeSetValue) {
         long t = System.currentTimeMillis();
-        String stringElement = getStringElement(accesibilityIdiOS, accesibilityId, iOSElement,
+        String stringElement = getStringElement(accessibilityIdiOS, accessibilityId, iOSElement,
                 element, SelenideElement);
         if (clickBeforeSetValue) {
             click();
@@ -470,8 +470,8 @@ public class Element extends TestUI implements UIElement {
                 ((JavascriptExecutor) getDriver()).executeScript(
                         "arguments[0].value='" + value + "';",
                         getElementWithoutException(
-                                accesibilityIdiOS,
-                                accesibilityId,
+                                accessibilityIdiOS,
+                                accessibilityId,
                                 iOSElement,
                                 element,
                                 index,
@@ -495,15 +495,15 @@ public class Element extends TestUI implements UIElement {
 
     public UIElement executeJsOverElement(String JsScript) {
         long t = System.currentTimeMillis();
-        String stringElement = getStringElement(accesibilityIdiOS, accesibilityId, iOSElement,
+        String stringElement = getStringElement(accessibilityIdiOS, accessibilityId, iOSElement,
                 element, SelenideElement);
         try {
             if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
                 ((JavascriptExecutor) getDriver()).executeScript(
                         JsScript,
                         getElementWithoutException(
-                                accesibilityIdiOS,
-                                accesibilityId,
+                                accessibilityIdiOS,
+                                accessibilityId,
                                 iOSElement,
                                 element,
                                 index,
@@ -545,8 +545,8 @@ public class Element extends TestUI implements UIElement {
                 iOSElement,
                 index,
                 collection,
-                accesibilityId,
-                accesibilityIdiOS
+                accessibilityId,
+                accessibilityIdiOS
         );
     }
 
@@ -554,8 +554,8 @@ public class Element extends TestUI implements UIElement {
         try {
             if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
                 WebElement slider = getElement(
-                        accesibilityIdiOS,
-                        accesibilityId,
+                        accessibilityIdiOS,
+                        accessibilityId,
                         iOSElement,
                         element,
                         index,
@@ -587,8 +587,8 @@ public class Element extends TestUI implements UIElement {
         try {
             if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
                 WebElement slider = getElement(
-                        accesibilityIdiOS,
-                        accesibilityId,
+                        accessibilityIdiOS,
+                        accessibilityId,
                         iOSElement,
                         element,
                         index,
@@ -621,8 +621,8 @@ public class Element extends TestUI implements UIElement {
         try {
             if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
                 WebElement slider = getElement(
-                        accesibilityIdiOS,
-                        accesibilityId,
+                        accessibilityIdiOS,
+                        accessibilityId,
                         iOSElement,
                         element,
                         index,
@@ -655,8 +655,8 @@ public class Element extends TestUI implements UIElement {
         try {
             if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
                 WebElement slider = getElement(
-                        accesibilityIdiOS,
-                        accesibilityId,
+                        accessibilityIdiOS,
+                        accessibilityId,
                         iOSElement,
                         element,
                         index,
@@ -689,8 +689,8 @@ public class Element extends TestUI implements UIElement {
         try {
             if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
                 WebElement slider = getElement(
-                        accesibilityIdiOS,
-                        accesibilityId,
+                        accessibilityIdiOS,
+                        accessibilityId,
                         iOSElement,
                         element,
                         index,
@@ -722,8 +722,8 @@ public class Element extends TestUI implements UIElement {
     public WebElement getMobileElement() {
         try {
             return getElement(
-                    accesibilityIdiOS,
-                    accesibilityId,
+                    accessibilityIdiOS,
+                    accessibilityId,
                     iOSElement,
                     element,
                     index,
@@ -740,8 +740,8 @@ public class Element extends TestUI implements UIElement {
         try {
             if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
                 getElement(
-                        accesibilityIdiOS,
-                        accesibilityId,
+                        accessibilityIdiOS,
+                        accessibilityId,
                         iOSElement,
                         element,
                         index,
@@ -760,8 +760,8 @@ public class Element extends TestUI implements UIElement {
         try {
             if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
                 return getElement(
-                        accesibilityIdiOS,
-                        accesibilityId,
+                        accessibilityIdiOS,
+                        accessibilityId,
                         iOSElement,
                         element,
                         index,
@@ -780,8 +780,8 @@ public class Element extends TestUI implements UIElement {
         try {
             if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
                 return getElement(
-                        accesibilityIdiOS,
-                        accesibilityId,
+                        accessibilityIdiOS,
+                        accessibilityId,
                         iOSElement,
                         element,
                         index,
@@ -800,8 +800,8 @@ public class Element extends TestUI implements UIElement {
         try {
             if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
                 return getElement(
-                        accesibilityIdiOS,
-                        accesibilityId,
+                        accessibilityIdiOS,
+                        accessibilityId,
                         iOSElement,
                         element,
                         index,
@@ -820,8 +820,8 @@ public class Element extends TestUI implements UIElement {
         try {
             if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
                 return getElement(
-                        accesibilityIdiOS,
-                        accesibilityId,
+                        accessibilityIdiOS,
+                        accessibilityId,
                         iOSElement,
                         element,
                         index,
@@ -840,7 +840,7 @@ public class Element extends TestUI implements UIElement {
         if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM))
             return visible(
                     getAppiumElement(iOSElement, element),
-                    getAccesibilityId(accesibilityIdiOS, accesibilityId)
+                    getAccesibilityId(accessibilityIdiOS, accessibilityId)
             );
         return getSelenide(SelenideElement, index, collection).isDisplayed();
     }
@@ -849,7 +849,7 @@ public class Element extends TestUI implements UIElement {
         if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM))
             return enable(
                     getAppiumElement(iOSElement, element),
-                    getAccesibilityId(accesibilityIdiOS, accesibilityId)
+                    getAccesibilityId(accessibilityIdiOS, accessibilityId)
             );
         return getSelenide(SelenideElement, index, collection).isEnabled();
     }
@@ -858,7 +858,7 @@ public class Element extends TestUI implements UIElement {
         if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM))
             return exists(
                     getAppiumElement(iOSElement, element),
-                    getAccesibilityId(accesibilityIdiOS, accesibilityId)
+                    getAccesibilityId(accessibilityIdiOS, accessibilityId)
             );
         return getSelenide(SelenideElement, index, collection).exists();
     }
@@ -870,8 +870,8 @@ public class Element extends TestUI implements UIElement {
                 iOSElement,
                 index,
                 collection,
-                accesibilityId,
-                accesibilityIdiOS,
+                accessibilityId,
+                accessibilityIdiOS,
                 Configuration.timeout,
                 true
         );

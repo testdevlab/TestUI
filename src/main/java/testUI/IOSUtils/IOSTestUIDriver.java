@@ -10,6 +10,7 @@ import testUI.Utils.TestUIException;
 import java.net.MalformedURLException;
 import java.net.URL;
 
+import static testUI.Utils.Logger.maskSecrets;
 import static testUI.Configuration.getUsePort;
 import static testUI.IOSUtils.IOCapabilities.setIOSCapabilities;
 import static testUI.TestUIDriver.*;
@@ -26,8 +27,8 @@ public class IOSTestUIDriver {
         for (int i = 0; true; i++) {
             DesiredCapabilities cap = setIOSCapabilities(false);
             try {
-                putLog("Starting appium driver...");
-                putLog("Caps: " + cap);
+                putLog("Starting Appium driver...");
+                putLog("Caps: " + maskSecrets(cap));
                 if (getDrivers().size() == 0) {
                     TestUIDriver.setDriver(new IOSDriver(
                                     new URL(url), cap) {});
@@ -39,13 +40,10 @@ public class IOSTestUIDriver {
                 attachShutDownHookStopDriver(getDriver());
                 return;
             } catch (Exception e) {
-                putLogError("Could not create driver! retrying...\n" + e.getMessage());
+                putLogError("Could not create driver! retrying...\n" + maskSecrets(e.getMessage(), cap));
                 sleep(500);
                 if (i == 1) {
-                    throw new TestUIException(
-                            "Could not create driver! check that the devices are " +
-                                    "correctly connected and in debug mode",
-                            e);
+                    throw TestUIException.driverNotCreated(e, cap);
                 }
             }
         }
@@ -57,8 +55,8 @@ public class IOSTestUIDriver {
         for (int i = 0; true; i++) {
             DesiredCapabilities cap = setIOSCapabilities(true);
             try {
-                putLog("Starting appium driver...");
-                putLog("Caps: " + cap);
+                putLog("Starting Appium driver...");
+                putLog("Caps: " + maskSecrets(cap));
                 if (getDrivers().size() == 0) {
                     TestUIDriver.setDriver(new IOSDriver(new URL(url), cap) {});
                 } else {
@@ -69,13 +67,12 @@ public class IOSTestUIDriver {
                 attachShutDownHookStopDriver(getDriver());
                 return;
             } catch (MalformedURLException e) {
-                e.printStackTrace();
+                throw new TestUIException("Invalid Appium URL: " + url, e);
             } catch (Exception e) {
                 putLogError("Could not create driver! retrying...");
                 sleep(500);
                 if (i == 0) {
-                    e.printStackTrace();
-                    throw new TestUIException(e.getMessage());
+                    throw TestUIException.withMaskedCause("Could not start the browser session", e, cap);
                 }
             }
         }
@@ -94,12 +91,12 @@ public class IOSTestUIDriver {
                 getDriver().get(urlOrRelativeUrl);
                 break;
             } catch (MalformedURLException e) {
-                e.printStackTrace();
+                throw new TestUIException("Invalid Appium URL: " + url, e);
             } catch (Exception e) {
                 putLogError("Could not create driver! retrying...");
                 sleep(500);
                 if (i == 1) {
-                    throw new TestUIException(e.getMessage());
+                    throw TestUIException.withMaskedCause("Could not start the browser session", e, desiredCapabilities);
                 }
             }
         }
@@ -115,7 +112,7 @@ public class IOSTestUIDriver {
         try {
             driver.quit();
         } catch (Exception e) {
-            putLogInfo("driver already stopped");
+            putLogInfo("Driver already stopped");
         }
     }
 }

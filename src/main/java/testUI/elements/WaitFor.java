@@ -14,8 +14,8 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
     private By SelenideElement;
     private By iOSElement;
     private int time;
-    private String accesibilityId;
-    private String accesibilityIdiOS;
+    private String accessibilityId;
+    private String accessibilityIdiOS;
     private int index;
     private boolean collection;
     private long lastCommandTime;
@@ -25,24 +25,24 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
                       By iOSElement,
                       int index,
                       boolean collection,
-                      String accesibilityId,
-                      String accesibilityIdiOS,
+                      String accessibilityId,
+                      String accessibilityIdiOS,
                       int time) {
         super(AppiumElement,
                 SelenideElement,
                 iOSElement,
                 index,
                 collection,
-                accesibilityId,
-                accesibilityIdiOS,
+                accessibilityId,
+                accessibilityIdiOS,
                 time,
                 true);
         this.AppiumElement = AppiumElement;
         this.SelenideElement = SelenideElement;
         this.iOSElement = iOSElement;
         this.time = time;
-        this.accesibilityId = accesibilityId;
-        this.accesibilityIdiOS = accesibilityIdiOS;
+        this.accessibilityId = accessibilityId;
+        this.accessibilityIdiOS = accessibilityIdiOS;
         this.index = index;
         this.collection = collection;
     }
@@ -54,21 +54,21 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
                 iOSElement,
                 index,
                 collection,
-                accesibilityId,
-                accesibilityIdiOS,
+                accessibilityId,
+                accessibilityIdiOS,
                 lastCommandTime
         );
     }
 
     public UIElement untilIsVisible() {
         long t = System.currentTimeMillis();
-        String stringElement = getStringElement(accesibilityIdiOS, accesibilityId, iOSElement,
+        String stringElement = getStringElement(accessibilityIdiOS, accessibilityId, iOSElement,
                 AppiumElement, SelenideElement);
         if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
             if (collection) {
                 waitUntilVisible(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         true
@@ -76,7 +76,7 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
             } else {
                 waitUntilVisible(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         true
                 );
@@ -92,13 +92,13 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
 
     public Element untilIsEnabled() {
         long t = System.currentTimeMillis();
-        String stringElement = getStringElement(accesibilityIdiOS, accesibilityId, iOSElement,
+        String stringElement = getStringElement(accessibilityIdiOS, accessibilityId, iOSElement,
                 AppiumElement, SelenideElement);
         if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
             if (collection) {
                 waitUntilEnable(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         true
@@ -106,7 +106,7 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
             } else {
                 waitUntilEnable(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         true
                 );
@@ -122,13 +122,13 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
 
     public Element untilExists() {
         long t = System.currentTimeMillis();
-        String stringElement = getStringElement(accesibilityIdiOS, accesibilityId, iOSElement,
+        String stringElement = getStringElement(accessibilityIdiOS, accessibilityId, iOSElement,
                 AppiumElement, SelenideElement);
         if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
             if (collection) {
                 waitUntilExist(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         true
@@ -136,7 +136,7 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
             } else {
                 waitUntilExist(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         true
                 );
@@ -152,13 +152,13 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
 
     public Element untilHasText(String text) {
         long t = System.currentTimeMillis();
-        String stringElement = getStringElement(accesibilityIdiOS, accesibilityId, iOSElement,
+        String stringElement = getStringElement(accessibilityIdiOS, accessibilityId, iOSElement,
                 AppiumElement, SelenideElement);
         if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
             if (collection) {
                 waitUntilContainsText(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         text,
@@ -167,7 +167,7 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
             } else {
                 waitUntilContainsText(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         text,
                         true
@@ -184,13 +184,13 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
 
     public Element untilHasCaseNotSensitiveText(String text) {
         long t = System.currentTimeMillis();
-        String stringElement = getStringElement(accesibilityIdiOS, accesibilityId, iOSElement,
+        String stringElement = getStringElement(accessibilityIdiOS, accessibilityId, iOSElement,
                 AppiumElement, SelenideElement);
         if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
             if (collection) {
                 waitUntilContainsTextNoCaseSensitive(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         text,
@@ -199,7 +199,7 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
             } else {
                 waitUntilContainsTextNoCaseSensitive(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         text,
                         true
@@ -216,13 +216,13 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
 
     public Element untilHasValue(String value) {
         long t = System.currentTimeMillis();
-        String stringElement = getStringElement(accesibilityIdiOS, accesibilityId, iOSElement,
+        String stringElement = getStringElement(accessibilityIdiOS, accessibilityId, iOSElement,
                 AppiumElement, SelenideElement);
         if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
             if (collection) {
                 waitUntilHasValue(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         value,
@@ -231,7 +231,7 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
             } else {
                 waitUntilHasValue(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         value,
                         true
@@ -248,20 +248,20 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
 
     public Element untilNotVisible() {
         long t = System.currentTimeMillis();
-        String stringElement = getStringElement(accesibilityIdiOS, accesibilityId, iOSElement,
+        String stringElement = getStringElement(accessibilityIdiOS, accessibilityId, iOSElement,
                 AppiumElement, SelenideElement);
         if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
             if (collection) {
                 waitUntilVisible(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         false);
             } else {
                 waitUntilVisible(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         false);
             }
@@ -278,20 +278,20 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
 
     public Element untilNotExists() {
         long t = System.currentTimeMillis();
-        String stringElement = getStringElement(accesibilityIdiOS, accesibilityId, iOSElement,
+        String stringElement = getStringElement(accessibilityIdiOS, accessibilityId, iOSElement,
                 AppiumElement, SelenideElement);
         if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
             if (collection) {
                 waitUntilExist(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         false);
             } else {
                 waitUntilExist(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         false
                 );
@@ -308,13 +308,13 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
 
     public Element untilNotEnabled() {
         long t = System.currentTimeMillis();
-        String stringElement = getStringElement(accesibilityIdiOS, accesibilityId, iOSElement,
+        String stringElement = getStringElement(accessibilityIdiOS, accessibilityId, iOSElement,
                 AppiumElement, SelenideElement);
         if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
             if (collection) {
                 waitUntilEnable(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         false
@@ -322,17 +322,11 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
             } else {
                 waitUntilEnable(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         false
                 );
             }
-            waitUntilEnable(
-                    getAppiumElement(iOSElement, AppiumElement),
-                    getAccesibilityId(accesibilityIdiOS, accesibilityId),
-                    time,
-                    false
-            );
         } else {
             selenideAssert(
                     Condition.not(Condition.enabled),
@@ -344,19 +338,19 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
         }
         lastCommandTime = System.currentTimeMillis() - t;
         setTime(lastCommandTime);
-        putLogInfo("Element '%s' is not enabled  after %d ms", stringElement, lastCommandTime);
+        putLogInfo("Element '%s' is not enabled after %d ms", stringElement, lastCommandTime);
         return getElementObject();
     }
 
     public Element untilHasNotText(String text) {
         long t = System.currentTimeMillis();
-        String stringElement = getStringElement(accesibilityIdiOS, accesibilityId, iOSElement,
+        String stringElement = getStringElement(accessibilityIdiOS, accessibilityId, iOSElement,
                 AppiumElement, SelenideElement);
         if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
             if (collection) {
                 waitUntilContainsText(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         text,
@@ -366,7 +360,7 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
             } else {
                 waitUntilContainsText(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         text,
                         false
@@ -389,13 +383,13 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
 
     public Element untilHasNotValue(String value) {
         long t = System.currentTimeMillis();
-        String stringElement = getStringElement(accesibilityIdiOS, accesibilityId, iOSElement,
+        String stringElement = getStringElement(accessibilityIdiOS, accessibilityId, iOSElement,
                 AppiumElement, SelenideElement);
         if (!Configuration.automationType.equals(Configuration.DESKTOP_PLATFORM)) {
             if (collection) {
                 waitUntilHasValue(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         index,
                         time,
                         value,
@@ -404,7 +398,7 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
             } else {
                 waitUntilHasValue(
                         getAppiumElement(iOSElement, AppiumElement),
-                        getAccesibilityId(accesibilityIdiOS, accesibilityId),
+                        getAccesibilityId(accessibilityIdiOS, accessibilityId),
                         time,
                         value,
                         false
@@ -416,7 +410,7 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
         }
         lastCommandTime = (System.currentTimeMillis() - t);
         setTime(lastCommandTime);
-        putLogInfo("Element '%s' does not  have value '%s' after %d ms", stringElement, value, lastCommandTime);
+        putLogInfo("Element '%s' does not have value '%s' after %d ms", stringElement, value, lastCommandTime);
         return getElementObject();
     }
 
@@ -427,8 +421,8 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
                 iOSElement,
                 index,
                 collection,
-                accesibilityId,
-                accesibilityIdiOS,
+                accessibilityId,
+                accessibilityIdiOS,
                 Attribute,
                 time,
                 true
@@ -442,8 +436,8 @@ public class WaitFor extends ShouldBe implements Asserts, WaitAsserts {
                 iOSElement,
                 index,
                 collection,
-                accesibilityId,
-                accesibilityIdiOS,
+                accessibilityId,
+                accessibilityIdiOS,
                 Attribute,
                 time,
                 false

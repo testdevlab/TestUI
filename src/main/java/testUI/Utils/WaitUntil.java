@@ -17,7 +17,7 @@ public class WaitUntil {
 
     private static void assertFunction(
             String element,
-            String accesibility,
+            String accessibility,
             String reason,
             boolean found) {
         if (!found) {
@@ -60,12 +60,12 @@ public class WaitUntil {
             }
             setScreenshotTaken(true);
             String errorMessage;
-            if (accesibility == null || accesibility.isEmpty()) {
+            if (accessibility == null || accessibility.isEmpty()) {
                 errorMessage = "The element '" + element + "' " + reason;
             } else {
                 errorMessage = "The element 'By." +
-                                accesibility.split(": ", 2)[0] + ": " +
-                                accesibility.split(": ", 2)[1] + "' " +
+                                accessibility.split(": ", 2)[0] + ": " +
+                                accessibility.split(": ", 2)[1] + "' " +
                                 reason;
             }
             TestUIException.handleError(errorMessage);
@@ -104,7 +104,7 @@ public class WaitUntil {
 
     public static void waitUntilVisible(
             org.openqa.selenium.By element,
-            String accesibility,
+            String accessibility,
             int index,
             int seconds,
             boolean isVisible) {
@@ -112,7 +112,7 @@ public class WaitUntil {
         long end = t + (seconds * 1000L);
         boolean found = false;
         while (System.currentTimeMillis() < end) {
-            if (visible(element, accesibility, index) == isVisible) {
+            if (visible(element, accessibility, index) == isVisible) {
                 found = true;
                 break;
             }
@@ -122,7 +122,7 @@ public class WaitUntil {
         assertFunction(
                 getElementString(element) +
                         "[" + index + "]",
-                accesibility,
+                accessibility,
                 "is not visible after " + time + " ms!",
                 found
         );

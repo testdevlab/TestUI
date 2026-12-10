@@ -28,8 +28,8 @@ public class TestUI implements UICollection {
     private By element;
     private By SelenideElement;
     private By iOSElement;
-    private String accesibilityId;
-    private String accesibilityIdiOS;
+    private String accessibilityId;
+    private String accessibilityIdiOS;
     private UIElement[] elementUI;
     private long lastCommandTime = 0;
     private long timeErrorBar = 0;
@@ -100,13 +100,13 @@ public class TestUI implements UICollection {
             UIElement []elementUI,
             int index,
             String accessibilityId,
-            String accessibilityIdaOS) {
+            String accessibilityIdiOS) {
         this.element = element;
         this.index = index;
         this.SelenideElement = SelenideElement;
         this.iOSElement = iOSElement;
-        this.accesibilityId = accessibilityId;
-        this.accesibilityIdiOS = accessibilityIdaOS;
+        this.accessibilityId = accessibilityId;
+        this.accessibilityIdiOS = accessibilityIdiOS;
         this.elementUI = elementUI;
     }
 
@@ -114,11 +114,11 @@ public class TestUI implements UICollection {
         return new TestUI(
                 element,
                 SelenideElement,
-                element,
+                iOSElement,
                 elementUI,
                 index,
-                accesibilityId,
-                accesibilityIdiOS
+                accessibilityId,
+                accessibilityIdiOS
         );
     }
 
@@ -129,8 +129,8 @@ public class TestUI implements UICollection {
                 iOSElement,
                 elementUI,
                 index,
-                accesibilityId,
-                accesibilityIdiOS
+                accessibilityId,
+                accessibilityIdiOS
         );
     }
 
@@ -142,7 +142,7 @@ public class TestUI implements UICollection {
                     null,
                     elementUI,
                     index,
-                    accesibilityId,
+                    accessibilityId,
                     accessibilityIdiOS);
         }
         return new TestUI(
@@ -151,7 +151,7 @@ public class TestUI implements UICollection {
                 null,
                 elementUI,
                 index,
-                accesibilityId,
+                accessibilityId,
                 "accessibilityId: " + accessibilityIdiOS
         );
     }
@@ -164,7 +164,7 @@ public class TestUI implements UICollection {
                 elementUI,
                 index,
                 "",
-                accesibilityIdiOS
+                accessibilityIdiOS
         );
     }
 
@@ -177,7 +177,7 @@ public class TestUI implements UICollection {
                     elementUI,
                     index,
                     accessibilityId,
-                    accesibilityIdiOS
+                    accessibilityIdiOS
             );
         }
         return new TestUI(
@@ -187,7 +187,7 @@ public class TestUI implements UICollection {
                 elementUI,
                 index,
                 "accessibilityId: " + accessibilityId,
-                accesibilityIdiOS
+                accessibilityIdiOS
         );
     }
 
@@ -203,8 +203,8 @@ public class TestUI implements UICollection {
 
     private String getAccessibilityId() {
         if (Configuration.automationType.equals(Configuration.IOS_PLATFORM))
-            return accesibilityIdiOS;
-        return accesibilityId;
+            return accessibilityIdiOS;
+        return accessibilityId;
     }
 
     private List getElementList() {
@@ -274,8 +274,8 @@ public class TestUI implements UICollection {
                 iOSElement,
                 i,
                 true,
-                accesibilityId,
-                accesibilityIdiOS
+                accessibilityId,
+                accessibilityIdiOS
         );
     }
 
@@ -288,8 +288,8 @@ public class TestUI implements UICollection {
                 iOSElement,
                 0,
                 true,
-                accesibilityId,
-                accesibilityIdiOS
+                accessibilityId,
+                accessibilityIdiOS
         );
     }
 
@@ -349,8 +349,8 @@ public class TestUI implements UICollection {
                                     iOSElement,
                                     i,
                                     true,
-                                    accesibilityId,
-                                    accesibilityIdiOS
+                                    accessibilityId,
+                                    accessibilityIdiOS
                             );
                         }
                     }
@@ -369,8 +369,8 @@ public class TestUI implements UICollection {
                                 iOSElement,
                                 i,
                                 true,
-                                accesibilityId,
-                                accesibilityIdiOS
+                                accessibilityId,
+                                accessibilityIdiOS
                         );
                     }
                 }
@@ -415,7 +415,7 @@ public class TestUI implements UICollection {
             throw new TestUIException("Collection took more than " + seconds + "s to get found");
         timeErrorBar = elementUI[0].waitFor(5).untilIsVisible().getLastCommandTime();
         lastCommandTime = lastCommandTime - timeErrorBar;
-        putLogDebug("Collection of elements visible  after %d ± %d ms", lastCommandTime, timeErrorBar);
+        putLogDebug("Collection of elements visible after %d ± %d ms", lastCommandTime, timeErrorBar);
 
         return this;
     }
@@ -465,8 +465,8 @@ public class TestUI implements UICollection {
                                     iOSElement,
                                     i,
                                     true,
-                                    accesibilityId,
-                                    accesibilityIdiOS
+                                    accessibilityId,
+                                    accessibilityIdiOS
                             );
                         }
                     }
@@ -485,8 +485,8 @@ public class TestUI implements UICollection {
                                 iOSElement,
                                 i,
                                 true,
-                                accesibilityId,
-                                accesibilityIdiOS
+                                accessibilityId,
+                                accessibilityIdiOS
                         );
                     }
                 }
@@ -522,8 +522,8 @@ public class TestUI implements UICollection {
                                     iOSElement,
                                     i,
                                     true,
-                                    accesibilityId,
-                                    accesibilityIdiOS
+                                    accessibilityId,
+                                    accessibilityIdiOS
                             );
                         }
                     }
@@ -542,8 +542,8 @@ public class TestUI implements UICollection {
                                 iOSElement,
                                 i,
                                 true,
-                                accesibilityId,
-                                accesibilityIdiOS
+                                accessibilityId,
+                                accessibilityIdiOS
                         );
                     }
                 }
@@ -578,8 +578,8 @@ public class TestUI implements UICollection {
                                     iOSElement,
                                     i,
                                     true,
-                                    accesibilityId,
-                                    accesibilityIdiOS
+                                    accessibilityId,
+                                    accessibilityIdiOS
                             );
                         }
                     }
@@ -598,8 +598,8 @@ public class TestUI implements UICollection {
                                 iOSElement,
                                 i,
                                 true,
-                                accesibilityId,
-                                accesibilityIdiOS
+                                accessibilityId,
+                                accessibilityIdiOS
                         );
                     }
                 }

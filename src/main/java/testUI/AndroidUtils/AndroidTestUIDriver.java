@@ -38,11 +38,7 @@ public class AndroidTestUIDriver extends AndroidOpen {
                 System.err.println("Could not create driver! retrying...");
                 sleep(500);
                 if (i == 1) {
-                    throw new TestUIException(
-                            "Could not create driver! check that the devices are correctly " +
-                                    "connected and in debug mode",
-                            e
-                    );
+                    throw TestUIException.driverNotCreated(e, desiredCapabilities);
                 }
             }
         }
@@ -62,10 +58,7 @@ public class AndroidTestUIDriver extends AndroidOpen {
                 System.err.println("Could not create driver! retrying...");
                 sleep(500);
                 if (i == 1) {
-                    throw new TestUIException(
-                            "Could not create driver! check that the devices are "
-                                    + "correctly connected and in debug mode",
-                            e);
+                    throw TestUIException.driverNotCreated(e, desiredCapabilities);
                 }
             }
         }
@@ -80,7 +73,7 @@ public class AndroidTestUIDriver extends AndroidOpen {
         for (int i = 0; i < 2; i++) {
             DesiredCapabilities cap = setAndroidBrowserCapabilities(configuration);
             try {
-                putLog("Starting appium driver...");
+                putLog("Starting Appium driver...");
                 Configuration.driver = 1;
                 if (getDrivers().size() == 0) {
                     setDriver(new AndroidDriver(new URL(url), cap) {
@@ -104,7 +97,7 @@ public class AndroidTestUIDriver extends AndroidOpen {
                 attachShutDownHookStopDriver(getDriver());
                 break;
             } catch (MalformedURLException e) {
-                e.printStackTrace();
+                throw new TestUIException("Invalid Appium URL: " + url, e);
             } catch (Exception e) {
                 System.err.println("Could not create driver! retrying...");
                 if (getDevices().size() != 0 && appiumUrl.isEmpty()) {
@@ -118,7 +111,7 @@ public class AndroidTestUIDriver extends AndroidOpen {
                     adbUtils.checkAndInstallChromedriver();
                 }
                 if (i == 1) {
-                    throw new TestUIException(e.getMessage());
+                    throw TestUIException.withMaskedCause("Could not start the browser session", e, cap);
                 }
             }
         }
@@ -137,7 +130,7 @@ public class AndroidTestUIDriver extends AndroidOpen {
                 getDriver().get(urlOrRelativeUrl);
                 break;
             } catch (MalformedURLException e) {
-                e.printStackTrace();
+                throw new TestUIException("Invalid Appium URL: " + url, e);
             } catch (Exception e) {
                 System.err.println("Could not create driver! retrying...");
                 if (getDevices().size() != 0) {
@@ -145,7 +138,7 @@ public class AndroidTestUIDriver extends AndroidOpen {
                 }
                 sleep(500);
                 if (i == 1) {
-                    throw new TestUIException(e.getMessage());
+                    throw TestUIException.withMaskedCause("Could not start the browser session", e, desiredCapabilities);
                 }
             }
         }
@@ -161,7 +154,7 @@ public class AndroidTestUIDriver extends AndroidOpen {
         try {
             driver.quit();
         } catch (Exception e) {
-            putLogInfo("driver already stopped");
+            putLogInfo("Driver already stopped");
         }
     }
 }

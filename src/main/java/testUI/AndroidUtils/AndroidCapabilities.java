@@ -7,6 +7,7 @@ import testUI.Configuration;
 import testUI.TestUIConfiguration;
 import testUI.Utils.TestUIException;
 
+import static testUI.Utils.Logger.maskSecrets;
 import static testUI.TestUIDriver.getDesiredCapabilities;
 import static testUI.UIUtils.*;
 import static testUI.UIUtils.putAllureParameter;
@@ -55,7 +56,7 @@ public class AndroidCapabilities extends Configuration {
             addMobileDesiredCapabilities = new DesiredCapabilities();
         }
         Configuration.desiredCapabilities = cap;
-        putLogDebug("Caps -> %s", cap.toString());
+        putLogDebug("Caps -> %s", maskSecrets(cap));
         return cap;
     }
 
@@ -93,7 +94,7 @@ public class AndroidCapabilities extends Configuration {
             addMobileDesiredCapabilities = new DesiredCapabilities();
         }
         Configuration.desiredCapabilities = cap;
-        putLogDebug("Caps -> %s", cap.toString());
+        putLogDebug("Caps -> %s", maskSecrets(cap));
         return cap;
     }
 

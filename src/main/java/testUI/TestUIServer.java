@@ -13,6 +13,7 @@ import testUI.Utils.GridTestUI;
 import testUI.Utils.TestUIException;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -53,9 +54,9 @@ public class TestUIServer extends UIUtils {
             String serviceOut = getAppiumServices().get(getAppiumServices().size() - 1).getStdOut();
             if (serviceOut != null) {
                 if (serviceOut.contains("Could not start REST http")) {
-                    putLog("Could not start server in port: " +
+                    putLog("Could not start the server on port: " +
                             port +
-                            "\n Let's try a different one"
+                            "\nLet's try a different one"
                     );
                     TestUIServer.serviceRunning.set(false);
                     slowResponse = false;
@@ -173,21 +174,25 @@ public class TestUIServer extends UIUtils {
             File tmpDir = new File(appPath);
             if (!tmpDir.exists()) {
                 Configuration.androidAppPath = "";
-                throw new TestUIException("The file for the Android app :" + appPath + " does not exists!");
+                throw new TestUIException("The Android app file " + appPath + " does not exist!");
             }
         }
     }
 
     public static synchronized void startServerAndDevice(TestUIConfiguration configuration) {
         checkIfAppPathExists();
-        int connectedDevices = adbUtils.getDeviceNames().size();
+        // iOS runs need no Android devices, so they don't need adb either
+        List<String> androidDevices = configuration.isiOSTesting()
+                ? new ArrayList<>() : adbUtils.getDeviceNames();
+        int connectedDevices = androidDevices.size();
         int startedEmulators = 0;
-        for (String devicesNames : adbUtils.getDeviceNames()) {
+        for (String devicesNames : androidDevices) {
             if (devicesNames.contains("emulator")) {
                 startedEmulators++;
             }
         }
-        int emulators = configuration.isUseEmulators() ? adbUtils.getEmulatorName().size() : 0;
+        int emulators = configuration.isUseEmulators() && !configuration.isiOSTesting()
+                ? adbUtils.getEmulatorName().size() : 0;
         int totalDevices;
         int ports;
         int realDevices;
@@ -261,7 +266,11 @@ public class TestUIServer extends UIUtils {
         } else {
             if (UDID.isEmpty()) {
                 IOSCommands iosCommands = new IOSCommands();
-                Map<String, String> sampleIOSDevice = iosCommands.getSampleDevice(device);
+                // a simulator matching the configured name or version, otherwise any available device
+                Map<String, String> sampleIOSDevice = iosCommands.findSimulator(iOSDeviceName, iOSVersion);
+                if (sampleIOSDevice.isEmpty()) {
+                    sampleIOSDevice = iosCommands.getSampleDevice(device);
+                }
                 UDID = sampleIOSDevice.get("udid");
                 iOSDeviceName = sampleIOSDevice.get("name");
                 iOSVersion = sampleIOSDevice.get("version");
@@ -288,8 +297,11 @@ public class TestUIServer extends UIUtils {
                 getDrivers().get(driver - 1).quit();
                 removeDriver(driver - 1);
             }
-            getAppiumServices().get(driver - 1).stop();
-            getAppiumServices().remove(driver - 1);
+            // there is no local Appium server when appiumUrl is set
+            if (getAppiumServices().size() >= driver) {
+                getAppiumServices().get(driver - 1).stop();
+                getAppiumServices().remove(driver - 1);
+            }
             if (getDevices().size() != 0) {
                 iOSDevices = driver - getDevices().size();
                 adbUtils.stopEmulator(getDevices().get(driver - iOSDevices - 1));
@@ -320,7 +332,7 @@ public class TestUIServer extends UIUtils {
                 removeUsePort(driver - 1);
                 removeUseBootstrapPort(driver - 1);
             } catch (Exception e) {
-                putLog("could not remove ports");
+                putLog("Could not remove ports");
             }
             try {
                 getDrivers().get(driver - 1).quit();
@@ -330,7 +342,7 @@ public class TestUIServer extends UIUtils {
             try {
                 removeDriver(driver - 1);
             } catch (Exception e) {
-                putLog("could not remove driver");
+                putLog("Could not remove driver");
             }
             try {
                 if (getAppiumServices().size() == driver) {
@@ -366,11 +378,16 @@ public class TestUIServer extends UIUtils {
     public static void stop() {
         GridTestUI grid = new GridTestUI();
         grid.releaseAppiumSession();
-        if (!Configuration.automationType.equals(DESKTOP_PLATFORM)) {
+        if (!Configuration.automationType.equals(DESKTOP_PLATFORM) && driver < 1) {
+            putLog("No driver to stop");
+        } else if (!Configuration.automationType.equals(DESKTOP_PLATFORM)) {
             removeUsePort(driver - 1);
             removeUseBootstrapPort(driver - 1);
-            getDrivers().get(driver - 1).quit();
-            removeDriver(driver - 1);
+            // the driver is missing when the session failed to start
+            if (getDrivers().size() >= driver) {
+                getDrivers().get(driver - 1).quit();
+                removeDriver(driver - 1);
+            }
             if (Configuration.automationType.equals(IOS_PLATFORM)) {
                 if (!getIOSDrivers().isEmpty())
                     removeiOSDriver(driver - 1);
