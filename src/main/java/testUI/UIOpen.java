@@ -32,18 +32,16 @@ public class UIOpen {
                 if (!androidAppPath.isEmpty()
                         || (!appActivity.isEmpty() && !appPackage.isEmpty())) {
                     putLog(
-                            "iOSTesting variable is set to true, "
-                                    + "but while all the Android variables "
-                                    + "are correctly set, the iOS ones aren't:"
+                            "automationType is iOS, but only the Android app is set up:"
                                     + "\niOSAppPath = " + iOSAppPath
-                                    + "\n trying to start the Android app");
+                                    + "\nStarting the Android app instead");
                     androidTestUIDriver.openApp(new TestUIConfiguration());
                 } else {
                     throw new TestUIException(
-                            "iOSAppPath or bundleId is mandatory field to run iOS apps, "
-                                    + "here are your iOS values:"
+                            "iOSAppPath or bundleId is required to run iOS apps. "
+                                    + "Your iOS values are:"
                                     + "\niOSAppPath = " + iOSAppPath
-                                    + "\nbundelId = " + bundleId
+                                    + "\nbundleId = " + bundleId
                                     + "\niOSDeviceName = " + iOSDeviceName
                                     + "\niOSVersion = " + iOSVersion);
                 }
@@ -56,18 +54,16 @@ public class UIOpen {
                     (appActivity.isEmpty() && appPackage.isEmpty())
                     && getDesiredCapabilities() == null) {
                 if (!iOSAppPath.isEmpty()) {
-                    putLog("iOSTesting variable is set to false, " +
-                            "but while all the iOS variables are correctly "
-                            + "set, the android ones aren't:"
+                    putLog("automationType is Android, but only the iOS app is set up:"
                             + "\nandroidAppPath = " + androidAppPath
                             + "\nappActivity = " + appActivity
                             + "\nappPackage = " + appPackage
-                            + "\n trying to start the iOS app");
+                            + "\nStarting the iOS app instead");
                     iOSTestUIOpen.openIOSApp(new TestUIConfiguration());
                 } else {
                     throw new TestUIException(
-                            "androidAppPath or appActivity and appPackage are "
-                                    + "mandatory fields to run Android apps, but their values are:"
+                            "androidAppPath, or appActivity and appPackage, are required to run Android apps. "
+                                    + "Your Android values are:"
                                     + "\nandroidAppPath = " + androidAppPath
                                     + "\nappActivity = " + appActivity
                                     + "\nappPackage = " + appPackage);
@@ -86,19 +82,18 @@ public class UIOpen {
             if (iOSAppPath.isEmpty() && bundleId.isEmpty() && getDesiredCapabilities() == null) {
                 if (!androidAppPath.isEmpty()
                         && (!appActivity.isEmpty() && !appPackage.isEmpty())) {
-                    putLog("iOSTesting variable is set to true, "
-                            + "but while all the Android variables are "
-                            + "correctly set, the iOS ones aren't:"
+                    putLog("automationType is iOS, but only the Android app is set up:"
                             + "\niOSAppPath = " + iOSAppPath
                             + "\niOSDeviceName = " + iOSDeviceName
                             + "\niOSVersion = " + iOSVersion
-                            + "\n trying to start the Android app");
+                            + "\nStarting the Android app instead");
                     androidTestUIDriver.openNewApp(new TestUIConfiguration());
                 } else {
                     throw new TestUIException(
-                            "iOSAppPath is mandatory fields to run iOS apps, here are your "
-                                    + "iOS values:"
+                            "iOSAppPath or bundleId is required to run iOS apps. "
+                                    + "Your iOS values are:"
                                     + "\niOSAppPath = " + iOSAppPath
+                                    + "\nbundleId = " + bundleId
                                     + "\niOSDeviceName = " + iOSDeviceName
                                     + "\niOSVersion = " + iOSVersion);
                 }
@@ -110,18 +105,16 @@ public class UIOpen {
                     (appActivity.isEmpty() && appPackage.isEmpty())
                     && getDesiredCapabilities() == null) {
                 if (!iOSAppPath.isEmpty()) {
-                    putLog("iOSTesting variable is set to false, "
-                            + "but while all the iOS variables are "
-                            + "correctly set, the android ones aren't:"
+                    putLog("automationType is Android, but only the iOS app is set up:"
                             + "\nandroidAppPath = " + androidAppPath
                             + "\nappActivity = " + appActivity
                             + "\nappPackage = " + appPackage
-                            + "\n trying to start the iOS app");
+                            + "\nStarting the iOS app instead");
                     iOSTestUIOpen.openNewIOSApp(new TestUIConfiguration());
                 } else {
                     throw new TestUIException(
-                            "androidAppPath or appActivity and appPackage are "
-                                    + "mandatory fields to run Android apps, but their values are:"
+                            "androidAppPath, or appActivity and appPackage, are required to run Android apps. "
+                                    + "Your Android values are:"
                                     + "\nandroidAppPath = " + androidAppPath
                                     + "\nappActivity = " + appActivity
                                     + "\nappPackage = " + appPackage);

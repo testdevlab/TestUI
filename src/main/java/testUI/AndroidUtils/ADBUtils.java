@@ -94,7 +94,9 @@ public class ADBUtils {
                 devices.add(device);
             }
         }
-        devices.remove(0);
+        if (!devices.isEmpty()) {
+            devices.remove(0); // the "List of devices attached" header
+        }
         return devices;
     }
 
@@ -102,7 +104,7 @@ public class ADBUtils {
         setPathAndCheckAdbServer();
         String s;
         if (device == null || device.isEmpty()) {
-            throw new TestUIException("device name cannot be empty");
+            throw new TestUIException("Device name cannot be empty");
         }
         try {
             Process p = Runtime.getRuntime().exec(

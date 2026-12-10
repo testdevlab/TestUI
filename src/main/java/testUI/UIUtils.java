@@ -4,6 +4,8 @@ import com.codeborne.selenide.SelenideConfig;
 import com.codeborne.selenide.WebDriverRunner;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.qameta.allure.Allure;
+import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -202,17 +204,17 @@ public class UIUtils extends Configuration {
     private static void setChromeDriver() {
         if (Configuration.chromeOptions != null && Configuration.browser.toLowerCase().equals(
                 "chrome")) {
-            Configuration.chromeOptions.merge(Configuration.selenideBrowserCapabilities);
+            ChromeOptions options = Configuration.chromeOptions.merge(Configuration.selenideBrowserCapabilities);
             RemoteWebDriver driver;
             if (Configuration.remote != null && !Configuration.remote.isEmpty()) {
                 try {
                     driver = new RemoteWebDriver(
-                            new URL(Configuration.remote), Configuration.chromeOptions
+                            new URL(Configuration.remote), options
                     );
                 } catch (MalformedURLException e) {
                     throw new TestUIException(e.getMessage());
                 }
-            } else driver = new ChromeDriver(Configuration.chromeOptions);
+            } else driver = new ChromeDriver(options);
             setDriver(driver);
             Runtime.getRuntime().addShutdownHook(new Thread(() -> tryCloseDriver(driver)));
             Runtime.getRuntime().addShutdownHook(new Thread(new Thread(() -> tryQuitpDriver(driver))));
@@ -222,17 +224,17 @@ public class UIUtils extends Configuration {
     private static void setFirefoxDriver() {
         if (Configuration.firefoxOptions != null && Configuration.browser.equalsIgnoreCase(
                 "firefox")) {
-            Configuration.firefoxOptions.merge(Configuration.selenideBrowserCapabilities);
+            FirefoxOptions options = Configuration.firefoxOptions.merge(Configuration.selenideBrowserCapabilities);
             RemoteWebDriver driver;
             if (Configuration.remote != null && !Configuration.remote.isEmpty()) {
                 try {
                     driver = new RemoteWebDriver(
-                            new URL(Configuration.remote), Configuration.firefoxOptions
+                            new URL(Configuration.remote), options
                     );
                 } catch (MalformedURLException e) {
                     throw new TestUIException(e.getMessage());
                 }
-            } else driver = new FirefoxDriver(Configuration.firefoxOptions);
+            } else driver = new FirefoxDriver(options);
             setDriver(driver);
             Runtime.getRuntime().addShutdownHook(new Thread(new Thread(() -> tryCloseDriver(driver))));
         }

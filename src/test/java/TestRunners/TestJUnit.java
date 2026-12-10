@@ -41,7 +41,7 @@ public class TestJUnit {
         Configuration.useNewWDA = false;
         Configuration.bundleId = "com.apple.Preferences";
         open();
-        E(By.byAccesibilityId("message: 2123")).waitFor(1).untilNotVisible();
+        E(By.byAccessibilityId("message: 2123")).waitFor(1).untilNotVisible();
     }
 
     @Test

@@ -36,9 +36,9 @@ public class IOCapabilities extends Configuration {
             }
             // IN CASE OF REAL DEVICE
             if (!Configuration.xcodeOrgId.isEmpty()) {
-                capabilities.setCapability("xcodeOrgId",
+                capabilities.setCapability("appium:xcodeOrgId",
                         Configuration.xcodeOrgId);
-                capabilities.setCapability("xcodeSigningId",
+                capabilities.setCapability("appium:xcodeSigningId",
                         Configuration.xcodeSigningId);
             }
             if (!Configuration.updatedWDABundleId.isEmpty()) {
@@ -91,21 +91,21 @@ public class IOCapabilities extends Configuration {
                     Configuration.iOSVersion = sampleIOSDevice.get("version");
                     Configuration.UDID = sampleIOSDevice.get("udid");
                 } else {
+                    Map<String, String> simulator = iosCommands.getSimulator(Configuration.UDID);
                     if (Configuration.iOSVersion.isEmpty()) {
-                        Configuration.iOSVersion = iosCommands.getIOSVersion(Configuration.UDID);
+                        Configuration.iOSVersion = simulator.isEmpty()
+                                ? iosCommands.getIOSVersion(Configuration.UDID) : simulator.get("version");
                     }
                     if (Configuration.iOSDeviceName.isEmpty()) {
-                        Configuration.iOSDeviceName = iosCommands.getIOSName(Configuration.UDID);
+                        Configuration.iOSDeviceName = simulator.isEmpty()
+                                ? iosCommands.getIOSName(Configuration.UDID) : simulator.get("name");
                     }
                 }
                 Configuration.iOSDeviceName = Configuration.iOSDeviceName.isEmpty() ? "iPhone" :
                         Configuration.iOSDeviceName;
-                Configuration.iOSVersion = Configuration.iOSVersion.isEmpty() ? "13.2" :
-                        Configuration.iOSVersion;
                 capabilities.setCapability("appium:deviceName",
                         Configuration.iOSDeviceName);
-                capabilities.setCapability("appium:platformVersion",
-                        Configuration.iOSVersion);
+                setPlatformVersion(capabilities);
                 capabilities.setCapability("appium:udid", Configuration.UDID);
             } else {
                 if (Configuration.UDID.isEmpty()) {
@@ -115,17 +115,22 @@ public class IOCapabilities extends Configuration {
                 }
                 capabilities.setCapability("appium:deviceName",
                         Configuration.iOSDeviceName);
-                capabilities.setCapability("appium:platformVersion",
-                        Configuration.iOSVersion);
+                setPlatformVersion(capabilities);
             }
         } else {
             capabilities.setCapability("appium:deviceName" ,
                     Configuration.iOSDeviceName);
-            capabilities.setCapability("appium:platformVersion",
-                    Configuration.iOSVersion);
+            setPlatformVersion(capabilities);
             capabilities.setCapability("appium:udid", Configuration.UDID);
         }
 
         return capabilities;
+    }
+
+    // When unknown, Appium reads the version from the device
+    private static void setPlatformVersion(DesiredCapabilities capabilities) {
+        if (!Configuration.iOSVersion.isEmpty()) {
+            capabilities.setCapability("appium:platformVersion", Configuration.iOSVersion);
+        }
     }
 }

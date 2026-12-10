@@ -18,8 +18,8 @@ public class Scrolling extends TestUI implements SlideActions {
     private By AppiumElement;
     private By iOSElement;
     private By SelenideElement;
-    private String accesibilityId;
-    private String accesibilityIdiOS;
+    private String accessibilityId;
+    private String accessibilityIdiOS;
     private int index;
     private boolean collection;
 
@@ -28,13 +28,13 @@ public class Scrolling extends TestUI implements SlideActions {
                         By iOSElement,
                         int index,
                         boolean collection,
-                        String accesibilityId,
-                        String accesibilityIdiOS) {
+                        String accessibilityId,
+                        String accessibilityIdiOS) {
         this.AppiumElement = AppiumElement;
         this.iOSElement = iOSElement;
         this.SelenideElement = SelenideElement;
-        this.accesibilityId = accesibilityId;
-        this.accesibilityIdiOS = accesibilityIdiOS;
+        this.accessibilityId = accessibilityId;
+        this.accessibilityIdiOS = accessibilityIdiOS;
         this.index = index;
         this.collection = collection;
     }
@@ -46,8 +46,8 @@ public class Scrolling extends TestUI implements SlideActions {
                 iOSElement,
                 index,
                 collection,
-                accesibilityId,
-                accesibilityIdiOS);
+                accessibilityId,
+                accessibilityIdiOS);
     }
 
     public UIElement customSwipeUp(int PixelGap, int numberOfSwipes) {
@@ -179,8 +179,8 @@ public class Scrolling extends TestUI implements SlideActions {
                 ((JavascriptExecutor) getDriver()).executeScript(
                         "arguments[0].scrollIntoView(" + upCenter + ");",
                         getElementWithoutException(
-                                accesibilityIdiOS,
-                                accesibilityId,
+                                accessibilityIdiOS,
+                                accessibilityId,
                                 iOSElement,
                                 AppiumElement,
                                 index,
@@ -201,8 +201,8 @@ public class Scrolling extends TestUI implements SlideActions {
                 ((JavascriptExecutor) getDriver()).executeScript(
                         "arguments[0].scrollIntoView(" + options + ");",
                         getElementWithoutException(
-                                accesibilityIdiOS,
-                                accesibilityId,
+                                accessibilityIdiOS,
+                                accessibilityId,
                                 iOSElement,
                                 AppiumElement,
                                 index,
@@ -224,8 +224,8 @@ public class Scrolling extends TestUI implements SlideActions {
                         "arguments[0].scrollIntoView(" +
                                 "{behavior: \"smooth\", block: \"center\", inline: \"nearest\"});",
                         getElementWithoutException(
-                                accesibilityIdiOS,
-                                accesibilityId,
+                                accessibilityIdiOS,
+                                accessibilityId,
                                 iOSElement,
                                 AppiumElement,
                                 index,
@@ -233,8 +233,8 @@ public class Scrolling extends TestUI implements SlideActions {
                         )
                 );
                 getElement(
-                        accesibilityIdiOS,
-                        accesibilityId,
+                        accessibilityIdiOS,
+                        accessibilityId,
                         iOSElement,
                         AppiumElement,
                         index,

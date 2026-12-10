@@ -39,8 +39,16 @@ public class By {
         return Selectors.byValue(value);
     }
 
-    public static String byAccesibilityId(String value) {
+    public static String byAccessibilityId(String value) {
         return "accessibilityId: " + value;
+    }
+
+    /**
+     * @deprecated misspelled, use {@link #byAccessibilityId(String)}. Kept so 3.x code still works.
+     */
+    @Deprecated(since = "4.0.0")
+    public static String byAccesibilityId(String value) {
+        return byAccessibilityId(value);
     }
 
     public static String byiOSPredicate(String value) {

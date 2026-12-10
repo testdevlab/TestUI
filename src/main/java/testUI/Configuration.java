@@ -1,9 +1,11 @@
 package testUI;
 
-import cucumber.api.Scenario;
 import io.netty.handler.logging.LogLevel;
 import org.openqa.selenium.remote.DesiredCapabilities;
+import testUI.Utils.TestUIException;
 
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -107,18 +109,49 @@ public class Configuration extends SelenideConfiguration {
         useBootstrapPort.set(ports);
     }
 
-    public static void putDataCucumber(Scenario scenario) {
+    /**
+     * Writes the device or browser under test into the Cucumber report
+     * @param scenario the Cucumber Scenario of any Cucumber version
+     */
+    public static void putDataCucumber(Object scenario) {
         if (!Configuration.automationType.equals(DESKTOP_PLATFORM)) {
             if (Configuration.automationType.equals(Configuration.IOS_PLATFORM)) {
-                scenario.write("iOS Device: " + Configuration.iOSDeviceName);
-                scenario.write("iOS Version: " + Configuration.iOSVersion);
+                writeToScenario(scenario, "iOS Device: " + Configuration.iOSDeviceName);
+                writeToScenario(scenario, "iOS Version: " + Configuration.iOSVersion);
             } else {
-                scenario.write("Android Device: " + Configuration.androidDeviceName);
-                scenario.write("Android Version: " + Configuration.androidVersion);
+                writeToScenario(scenario, "Android Device: " + Configuration.androidDeviceName);
+                writeToScenario(scenario, "Android Version: " + Configuration.androidVersion);
             }
         } else {
-            scenario.write("Laptop Browser Testing");
-            scenario.write("Browser: " + Configuration.browser);
+            writeToScenario(scenario, "Laptop Browser Testing");
+            writeToScenario(scenario, "Browser: " + Configuration.browser);
+        }
+    }
+
+    // Newer Cucumber versions name the method log(), older ones write()
+    private static void writeToScenario(Object scenario, String text) {
+        Method method = findScenarioMethod(scenario, "log");
+        if (method == null) {
+            method = findScenarioMethod(scenario, "write");
+        }
+        if (method == null) {
+            throw new TestUIException("Not a Cucumber Scenario: " + scenario.getClass().getName());
+        }
+        try {
+            method.setAccessible(true);
+            method.invoke(scenario, text);
+        } catch (InvocationTargetException e) {
+            throw new TestUIException("Could not write to the Cucumber scenario", e.getCause());
+        } catch (IllegalAccessException e) {
+            throw new TestUIException("Could not write to the Cucumber scenario", e);
+        }
+    }
+
+    private static Method findScenarioMethod(Object scenario, String name) {
+        try {
+            return scenario.getClass().getMethod(name, String.class);
+        } catch (NoSuchMethodException e) {
+            return null;
         }
     }
 }

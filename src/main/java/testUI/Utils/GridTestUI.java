@@ -79,7 +79,7 @@ public class GridTestUI {
             Configuration.UDID = UDID;
             Configuration.automationType = Configuration.ANDROID_PLATFORM;
         } catch (IOException e) {
-            throw new TestUIException("Could not retrieve remote configuration with testUI " +
+            throw new TestUIException("Could not retrieve the remote configuration from the TestUI " +
                     "server: \n" + e.toString());
         } finally {
             close();
@@ -118,7 +118,7 @@ public class GridTestUI {
             post.setEntity(requestEntity);
             httpClient.execute(post);
         } catch (IOException e) {
-            throw new TestUIException("Could not retrieve remote configuration with testUI " +
+            throw new TestUIException("Could not release the session on the TestUI " +
                     "server: \n" + e.toString());
         } finally {
             close();
@@ -223,7 +223,7 @@ public class GridTestUI {
             messageResponse = EntityUtils.toString(response.getEntity());
             json = new JSONObject(messageResponse);
         } catch (IOException e) {
-            throw new TestUIException("Could not retrieve remote configuration with testUI " +
+            throw new TestUIException("Could not retrieve the remote configuration from the TestUI " +
                     "server: \n" + e.toString());
         } catch (JSONException e) {
             throw new TestUIException(
@@ -249,7 +249,7 @@ public class GridTestUI {
             Configuration.UDID = UDID;
             Configuration.automationType = Configuration.IOS_PLATFORM;
         } catch (Exception e) {
-            throw new TestUIException("there is no device available with this specifications: \n" +
+            throw new TestUIException("There is no device available with these specifications: \n" +
                     setJsonBody());
         }
     }

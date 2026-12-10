@@ -1,9 +1,9 @@
 package stepDefinitions;
 
 import testUI.Configuration;
-import cucumber.api.Scenario;
-import cucumber.api.java.After;
-import cucumber.api.java.Before;
+import io.cucumber.java.Scenario;
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
 import io.qameta.allure.Allure;
 
 import static testUI.UIOpen.open;
@@ -77,7 +77,7 @@ public class Hooks {
             Allure.getLifecycle()
                     .addAttachment(
                             "Screenshot", "image/png", "png", screenshot);
-            scenario.embed(screenshot, "image/png");
+            scenario.attach(screenshot, "image/png", "Screenshot");
         }
         clearBrowserData();
     }

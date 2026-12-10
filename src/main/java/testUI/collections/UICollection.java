@@ -11,7 +11,7 @@ public interface UICollection {
 
     UICollection setIOSCollection(By iOSElement);
 
-    UICollection setIOSCollection(String accesibilityId);
+    UICollection setIOSCollection(String accessibilityId);
 
     UICollection setAndroidCollection(By element);
 
