@@ -145,7 +145,7 @@ dependencies {
 | Cucumber 4 and `allure-cucumber4-jvm` are no longer included | Declare them yourself (`cucumber-java`, `cucumber-junit`, `cucumber-core` 4.0.0, `allure-cucumber4-jvm` 2.9.0), or move to Cucumber 7 (see below) |
 | JUnit 4, Hamcrest, AssertJ, jsr305, checker-qual, OkHttp 3, Testcontainers, commons-exec and `selenium-devtools` v85, v130–v132 are no longer included | Declare the ones you use |
 | Appium java-client 11 needs Selenium 4.50+ | Remove Selenium or Selenide version pins, or raise them to 4.54.0 / 7.19.3 |
-| Allure 3 is not supported | Keep Allure on 2.x (2.35.x) |
+| Allure 3 is not supported yet (nor was it in 3.x) | Use Allure 2.x; 2.35.x is recommended |
 | No SLF4J backend included (3.0.1's was ignored by SLF4J 2 as well) | Add one (e.g. `slf4j-simple`) to see Selenide, Appium and WebDriverManager logs |
 | `putDataCucumber(Scenario)` is now `putDataCucumber(Object)` | Recompile |
 | `By.byAccesibilityId` is deprecated | Use `By.byAccessibilityId` |
